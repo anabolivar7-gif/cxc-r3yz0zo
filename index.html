@@ -143,10 +143,10 @@
                         </button>
                     </div>
 
-                    <!-- Botón Restaurar Cartera Oficial CXC Cantaura -->
-                    <button onclick="openResetOfficialModal()" title="Restaurar cartera oficial CXC Cantaura ($11.733,75 USD)" class="flex items-center gap-1.5 bg-slate-800 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
+                    <!-- Botón Restaurar Cartera Oficial CXC SABA ANA 03-12 -->
+                    <button onclick="openResetOfficialModal()" title="Restaurar cartera oficial CxC SABA ANA 03-12 ($9.385,60 USD)" class="flex items-center gap-1.5 bg-slate-800 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 px-3 py-1.5 rounded-xl text-xs font-semibold transition">
                         <i class="fa-solid fa-database"></i>
-                        <span class="hidden md:inline">Restaurar Base CXC</span>
+                        <span class="hidden md:inline">Restaurar Base 03/12</span>
                     </button>
                 </div>
             </div>
@@ -195,8 +195,8 @@
             <!-- Encabezado de Acción Rápida -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80">
                 <div>
-                    <h2 class="text-xl font-bold text-slate-900">Resumen de Cartera — Cantaura</h2>
-                    <p class="text-sm text-slate-500">Calle Comercio c/c Lara Local Nro 01 Sector Pueblo Nuevo, Anaco, Anzoátegui.</p>
+                    <h2 class="text-xl font-bold text-slate-900">Resumen de Cartera — Ruta SABA ANA (03/12/2026)</h2>
+                    <p class="text-sm text-slate-500">Calle Comercio c/c Lara Local Nro 01 Sector Pueblo Nuevo, Anaco, Anzoátegui (Zona Postal 6003).</p>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button onclick="openNewClientModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition shadow-sm">
@@ -574,11 +574,9 @@
                                     </tr>
                                 </thead>
                                 <tbody id="payments-table-body" class="divide-y divide-slate-100 text-sm">
-                                    <!-- Dinámico -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                            <!-- Dinámico -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -817,21 +815,21 @@
         </div>
     </div>
 
-    <!-- Modal: Confirmación de Restauración de Cartera Oficial CXC Cantaura -->
+    <!-- Modal: Confirmación de Restauración de Cartera Oficial CxC SABA ANA 03-12 -->
     <div id="modal-reset-official" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
                     <i class="fa-solid fa-database text-amber-500"></i>
-                    <span>Restaurar Cartera Oficial CXC</span>
+                    <span>Restaurar Base Oficial CxC 03/12/2026</span>
                 </h3>
                 <button onclick="closeModal('modal-reset-official')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="py-4 space-y-3 text-sm text-slate-600">
-                <p>¿Deseas restaurar la base de datos oficial de <strong>CXC Cantaura (Distribuidor El Rey Zozo C.A.)</strong> con los 49 clientes y 59 documentos abiertos?</p>
+                <p>¿Deseas restaurar la base de datos oficial de <strong>CxC SABA ANA 03-12 (al 03/12/2026)</strong> con los 50 clientes y 59 documentos?</p>
                 <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
-                    <span class="font-bold block">Saldo Total Oficial: $11.733,75 USD</span>
-                    Esta acción reemplazará los datos locales actuales con la cartera oficial de Cantaura y los sincronizará con la nube.
+                    <span class="font-bold block">Saldo Total Oficial: $9.385,60 USD</span>
+                    Esta acción reemplazará los datos locales actuales con la cartera oficial del 03/12/2026 y los sincronizará con la nube.
                 </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
@@ -841,7 +839,7 @@
         </div>
     </div>
 
-    <!-- Modal: Confirmación Segura de Eliminación (Cliente o Pago) -->
+    <!-- Modal: Confirmación Segura de Eliminación (Cliente, Documento o Pago) -->
     <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -912,12 +910,12 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Zona / Ruta</label>
-                        <input type="text" id="client-form-zone" placeholder="Ej. Cantaura / Anaco" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <input type="text" id="client-form-zone" placeholder="Ej. SABA ANA / Cantaura" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Dirección Fiscal / Entrega</label>
-                    <input type="text" id="client-form-address" placeholder="Calle, sector, punto de referencia..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Dirección / Notas Internas</label>
+                    <input type="text" id="client-form-address" placeholder="Dirección, referencia o notas del cliente..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeModal('modal-client')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
@@ -927,17 +925,18 @@
         </div>
     </div>
 
-    <!-- Modal: Nueva Factura / Nota de Entrega (Corregido y Optimizado) -->
+    <!-- Modal: Nueva / Editar Factura o Nota de Entrega -->
     <div id="modal-document" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in">
             <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <h3 id="modal-document-title" class="font-bold text-slate-900 text-base flex items-center gap-2">
                     <i class="fa-solid fa-file-circle-plus text-amber-500"></i>
                     <span>Cargar Nueva Factura o Nota de Entrega</span>
                 </h3>
                 <button type="button" onclick="closeModal('modal-document')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <form id="new-document-form" onsubmit="saveNewDocument(event)" class="mt-4 space-y-3.5" novalidate>
+            <form id="new-document-form" onsubmit="saveDocumentForm(event)" class="mt-4 space-y-3.5" novalidate>
+                <input type="hidden" id="doc-form-id">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Cliente *</label>
                     <select id="doc-form-client" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
@@ -949,42 +948,124 @@
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Documento *</label>
                         <select id="doc-form-type" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
                             <option value="NE">Nota de Entrega (NE)</option>
-                            <option value="FACT">Factura Fiscal (FACT)</option>
+                            <option value="FAC">Factura Fiscal (FAC)</option>
                             <option value="SI">Saldo Inicial (SI)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Número de Documento *</label>
-                        <input type="text" id="doc-form-number" placeholder="Ej. 0000018150" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <input type="text" id="doc-form-number" placeholder="Ej. 00062650" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:ring-2 focus:ring-amber-500 focus:outline-none">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de Emisión *</label>
-                        <input type="date" id="doc-form-issue-date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <input type="date" id="doc-form-issue-date" onchange="syncDocDueDateFromDays()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Días de Crédito *</label>
-                        <input type="number" id="doc-form-credit-days" value="15" min="0" max="180" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha de Vencimiento *</label>
+                        <input type="date" id="doc-form-due-date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Monto Total (USD $) *</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Moneda</label>
+                        <select id="doc-form-currency" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            <option value="USD">USD ($)</option>
+                            <option value="VES">Bs. (VES)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Monto Orig. *</label>
                         <input type="text" inputmode="decimal" id="doc-form-amount" placeholder="0,00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-amber-500 focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Abono Inicial (USD $)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Abonado</label>
                         <input type="text" inputmode="decimal" id="doc-form-paid" value="0,00" placeholder="0,00" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción / Concepto</label>
-                    <input type="text" id="doc-form-notes" placeholder="Mercancía despachada, pedido..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descripción / Productos</label>
+                    <input type="text" id="doc-form-notes" placeholder="Ej. NET CORRAL, HUEVOS, MORTADELA..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeModal('modal-document')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
                     <button type="submit" id="btn-save-new-doc" class="px-5 py-2 rounded-xl text-sm font-bold bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-sm">Guardar Documento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Pago Registrado -->
+    <div id="modal-edit-payment" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-emerald-600"></i>
+                    <span>Modificar Pago Registrado</span>
+                </h3>
+                <button type="button" onclick="closeModal('modal-edit-payment')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="saveEditedPayment(event)" class="mt-4 space-y-3.5">
+                <input type="hidden" id="edit-pay-id">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cliente</label>
+                        <select id="edit-pay-client" onchange="populateEditPaymentDocs()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Documento Vinculado</label>
+                        <select id="edit-pay-doc" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Moneda</label>
+                        <select id="edit-pay-currency" onchange="recalcEditPaymentUsd()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="USD">USD ($)</option>
+                            <option value="VES">Bs. (VES)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Monto Orig. *</label>
+                        <input type="text" inputmode="decimal" id="edit-pay-amount" required oninput="recalcEditPaymentUsd()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tasa Bs./USD</label>
+                        <input type="text" inputmode="decimal" id="edit-pay-rate" oninput="recalcEditPaymentUsd()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                    <span class="font-semibold text-emerald-900">Equivalente Abonado en USD:</span>
+                    <span id="edit-pay-usd-preview" class="font-extrabold text-sm text-emerald-700">$0,00</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Banco Emisor</label>
+                        <input type="text" id="edit-pay-sender-bank" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cuenta Destino</label>
+                        <select id="edit-pay-dest-account" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Referencia *</label>
+                        <input type="text" id="edit-pay-reference" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha *</label>
+                        <input type="date" id="edit-pay-date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Observaciones</label>
+                    <input type="text" id="edit-pay-notes" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeModal('modal-edit-payment')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Cancelar</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold bg-emerald-600 text-white hover:bg-emerald-500 shadow-sm">Actualizar Pago</button>
                 </div>
             </form>
         </div>
@@ -1055,9 +1136,9 @@
         // =========================================================================
         // 1. PERSISTENCIA LOCAL OFFLINE-FIRST (localStorage + IndexedDB + Outbox)
         // =========================================================================
-        const LOCAL_STORAGE_KEY = 'rey_zozo_cxc_state_v3';
-        const OUTBOX_STORAGE_KEY = 'rey_zozo_cxc_outbox_v3';
-        const IDB_NAME = 'ReyZozoCXC_OfflineDB';
+        const LOCAL_STORAGE_KEY = 'rey_zozo_cxc_saba_ana_0312_v4';
+        const OUTBOX_STORAGE_KEY = 'rey_zozo_cxc_outbox_v4';
+        const IDB_NAME = 'ReyZozoCXC_SabaAna0312_DB';
         const IDB_STORE = 'appStateStore';
 
         function openIndexedDB() {
@@ -1127,167 +1208,146 @@
         }
 
         // =========================================================================
-        // 2. ESTADO GLOBAL DE LA APLICACIÓN
-        // =========================================================================
-        window.appState = {
-            bcvRate: 52.00,
-            clients: [],
-            documents: [],
-            payments: [],
-            accounts: [
-                { id: 'acc-1', bank: 'Banesco (Pago Móvil / Transf.)', currency: 'VES', details: 'J-50321317-5 | 0414-0000000 | Cta. 0134-0000-00-0000000000' },
-                { id: 'acc-2', bank: 'Banco Mercantil', currency: 'VES', details: 'J-50321317-5 | Cta. Corriente 0105-0000-00-0000000000' },
-                { id: 'acc-3', bank: 'Zelle Corporativo', currency: 'USD', details: 'pagos@elreyzozo.com | Distribuidor El Rey Zozo C.A.' },
-                { id: 'acc-4', bank: 'Efectivo Divisas (USD)', currency: 'USD', details: 'Caja Principal - Sede Anaco / Ruta Cantaura' }
-            ],
-            userId: null,
-            isOnline: navigator.onLine,
-            firebaseReady: false,
-            isSyncing: false
-        };
-
-        let db = null;
-        let auth = null;
-        let appId = 'rey-zozo-cxc-app';
-        let listenersAttached = false;
-
-        // =========================================================================
-        // 3. DATOS OFICIALES DE CARTERA INICIAL: CXC CANTAURA ($11.733,75 USD)
+        // 3. DATOS OFICIALES DE CARTERA INICIAL: CxC SABA ANA 03-12 ($9.385,60 USD)
         // =========================================================================
         function buildOfficialSeedData() {
             const officialClients = [
-                { id: "cli-2003", code: "2003", name: "INVERSIONES EL REY JESUS DE NAZARETH", rif: "J-00002003-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2004", code: "2004", name: "INVERSIONES ARVELO F.P", rif: "V-00002004-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2006", code: "2006", name: "MI PUEBLO", rif: "J-00002006-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2007", code: "2007", name: "COMERCIAL EL PROGRESO", rif: "J-00002007-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2010", code: "2010", name: "CONFIEXPRESS CANTAURA", rif: "J-00002010-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2011", code: "2011", name: "BODEGON LA ESTACION", rif: "J-00002011-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2013", code: "2013", name: "COMERCIAL YIN YONG", rif: "J-00002013-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2014", code: "2014", name: "SUPERMERCADO CASA NUEVA", rif: "J-00002014-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2016", code: "2016", name: "VIVERES DULCE NOMBRE DE JESUS", rif: "J-00002016-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2017", code: "2017", name: "CONFIKILO", rif: "J-00002017-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2023", code: "2023", name: "INVERSIONES TODO BARATO C.A.", rif: "J-00002023-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2031", code: "2031", name: "INVERSIONES VILLA ROSA 2022", rif: "J-00002031-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2036", code: "2036", name: "COMERCIAL EL SOL ORIENTAL", rif: "J-00002036-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2038", code: "2038", name: "COMERCIAL EL PALACIO DE LA ECONOMIA", rif: "J-00002038-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2039", code: "2039", name: "INVERSIONES TODO BARATO N2 C.A.", rif: "J-00002039-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2040", code: "2040", name: "AUTO MERCADO DULCE NOMBRE", rif: "J-00002040-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2041", code: "2041", name: "VIVERES DELI", rif: "J-00002041-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2042", code: "2042", name: "ABASTO VIVERES Y CARNICERIA LA FORTALEZA", rif: "J-00002042-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2047", code: "2047", name: "INVERSIONES LA PARADA DE LAS CARNES", rif: "J-00002047-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2049", code: "2049", name: "TODO PARA EL COMERCIANTE C.A", rif: "J-00002049-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2050", code: "2050", name: "COMERCIAL EL ECONOMICO DE CANTAURA", rif: "J-00002050-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2052", code: "2052", name: "INVERSIONES LOS CHAMOS", rif: "J-00002052-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2062", code: "2062", name: "INVERSIONES EL GIGANTE 1094 C.A", rif: "J-00002062-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2063", code: "2063", name: "EL PROGRESO DE CANTAURA", rif: "J-00002063-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2070", code: "2070", name: "COMERCIAL CANTAURA", rif: "J-00002070-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2072", code: "2072", name: "LA ESQUINA DEL AHORRO", rif: "J-00002072-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2085", code: "2085", name: "EL BODEGON DE VERO", rif: "J-00002085-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2111", code: "2111", name: "COMERCIAL LUNG YI", rif: "J-00002111-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2115", code: "2115", name: "DISTRIBUIDORA R Y R 2022", rif: "J-00002115-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2120", code: "2120", name: "COMERCIAL TODO POR UN DOLAR", rif: "J-00002120-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2136", code: "2136", name: "PANADERIA NUEVA ERA", rif: "J-00002136-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2142", code: "2142", name: "MULTISERVICIOS EL PARAISO", rif: "J-00002142-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2145", code: "2145", name: "DISTRIBUIDORA Y VARIEDADES EL EDEN", rif: "J-00002145-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2156", code: "2156", name: "MINI MARKET EL SHADDAI", rif: "J-00002156-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2188", code: "2188", name: "DISTRIBUIDORA LA BENDICION DE DIOS", rif: "J-00002188-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2205", code: "2205", name: "BODEGON EL GRAN PODER DE DIOS", rif: "J-00002205-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2219", code: "2219", name: "LA ESQUINA CALIENTE", rif: "J-00002219-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2222", code: "2222", name: "ABASTO LA FE", rif: "J-00002222-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2231", code: "2231", name: "COMERCIAL NUEVO HORIZONTE", rif: "J-00002231-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2238", code: "2238", name: "INVERSIONES SAN JOSE", rif: "J-00002238-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2244", code: "2244", name: "INVERSIONES LOS HERMANOS", rif: "J-00002244-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2257", code: "2257", name: "COMERCIAL LA GLORIA DE DIOS", rif: "J-00002257-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2266", code: "2266", name: "INVERSIONES LA ESPERANZA", rif: "J-00002266-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2280", code: "2280", name: "VIVERES MI BENDICION", rif: "J-00002280-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2299", code: "2299", name: "BODEGA DON JUAN", rif: "J-00002299-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2312", code: "2312", name: "INVERSIONES LOS ANGELITOS", rif: "J-00002312-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2325", code: "2325", name: "INVERSIONES EL REY DE REYES", rif: "J-00002325-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2333", code: "2333", name: "ABASTO EL TRIUNFO", rif: "J-00002333-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" },
-                { id: "cli-2341", code: "2341", name: "COMERCIAL SANTA BARBARA", rif: "J-00002341-0", phone: "", zone: "Cantaura", address: "Cantaura, Edo. Anzoátegui" }
+                { id: "cli-2003", code: "2003", name: "AUTOMERCADO RINDE, C.A", rif: "J-00002003-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2004", code: "2004", name: "SUPERMERCADO CHINA WEN, C.A", rif: "J-00002004-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2011", code: "2011", name: "SUPERMERCADO EL REY DEL PUEBLO, C.A.", rif: "J-00002011-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2016", code: "2016", name: "EMPREDIMIENTO EDDANNYS CADAMO", rif: "V-00002016-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2019", code: "2019", name: "CARLOS ALFREDO MORON CORIANO", rif: "V-00002019-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2020", code: "2020", name: "PANADERIA, PASTELERIA, PIZZERIA LA FLOR DE CANTAURA, CA", rif: "J-00002020-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2023", code: "2023", name: "MUNDO MIL SABORES, C.A", rif: "J-00002023-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2036", code: "2036", name: "INVERSIONES SAMMY CANTAURA C.A", rif: "J-00002036-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2037", code: "2037", name: "COMERCIAL CITY GUANG ZHOU, C.A.", rif: "J-00002037-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2041", code: "2041", name: "EMPRENDIMIENTO MANUEL MALAVE 2", rif: "V-00002041-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2052", code: "2052", name: "N&N EXQUISITECES Y VIVERES, C.A", rif: "J-00002052-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2055", code: "2055", name: "JOSE LUIS BUCARITO MORALES", rif: "V-00002055-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2064", code: "2064", name: "MARYORIS THAIDYS ROJAS SANTAELLA", rif: "V-00002064-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2067", code: "2067", name: "STANLIN EDUARDO ITRIAGO RIVAS", rif: "V-00002067-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2070", code: "2070", name: "INVERSIONES YANG LING 2030, C.A", rif: "J-00002070-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2076", code: "2076", name: "YOSANNIS NAVAS", rif: "V-00002076-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2083", code: "2083", name: "ANGELICA JOSEFINA BETANCOURT SIFONTES", rif: "V-00002083-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2085", code: "2085", name: "DISTRIBUIDORA YURAULIS Y HERMANOS, C.A", rif: "J-00002085-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2086", code: "2086", name: "PRODUCTOS ALMA, C.A", rif: "J-00002086-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2092", code: "2092", name: "BODEGON PERLA DE ORIENTE C.A.", rif: "J-00002092-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2093", code: "2093", name: "PANADERIA MALLAK*", rif: "J-00002093-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2094", code: "2094", name: "BODEGON EL REENCUENTRO DE ORIENTE J&Y,CA.", rif: "J-00002094-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2096", code: "2096", name: "INVERSIONES JAVIER*", rif: "J-00002096-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2099", code: "2099", name: "INVERSIONES EL CEREIPO 2070, C.A", rif: "J-00002099-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2101", code: "2101", name: "JESUS SALGADO (MINIMARKET SALGADO,F.P.)", rif: "V-00002101-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2102", code: "2102", name: "DE TODO CONFIT, C.A", rif: "J-00002102-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2105", code: "2105", name: "TANIHECT SARAY REYES DE JIMENEZ", rif: "V-00002105-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2106", code: "2106", name: "ROSALYN ROBLES (CHOCOLYN ROBLES, F.P)", rif: "V-00002106-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2109", code: "2109", name: "SANDRA MARIA PINO RAMOS", rif: "V-00002109-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2110", code: "2110", name: "MARIANGELA RAMIREZ", rif: "V-00002110-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2113", code: "2113", name: "EL BODEGON DE SANI, C.A", rif: "J-00002113-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2114", code: "2114", name: "ROSANGELA PEREZ CHINA", rif: "V-00002114-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2118", code: "2118", name: "FABIO ALEJANDRO MARQUEZ CASTILLO", rif: "V-00002118-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2119", code: "2119", name: "EMPREMDIMIENTO YHONNY HERNANDEZ", rif: "V-00002119-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2127", code: "2127", name: "EL SUPERMERCADITO, C.A", rif: "J-00002127-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2130", code: "2130", name: "VERUSKA ARREAZA (ARREAZA CAKE, F.P.)", rif: "V-00002130-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2138", code: "2138", name: "OTILIA J. YAGUARE DE U.(PAN Y VIDA YAGUARE, F.P)", rif: "V-00002138-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2139", code: "2139", name: "DETODOUNPOCO.COM2204,C.A", rif: "J-00002139-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2141", code: "2141", name: "MARIA SALAVERRIA (INVERSIONES Y COMERCIALIZADORA M C", rif: "V-00002141-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2143", code: "2143", name: "FELIX MARQUEZ (INVERSIONES Y VARIEDADES MARQUEZ 2205, F.P", rif: "V-00002143-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2144", code: "2144", name: "RUDETSI JOSEFINA PINO FIGUERA", rif: "V-00002144-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2153", code: "2153", name: "YURUHANNYS ALEJANDRA CORDERO ALVAREZ", rif: "V-00002153-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2157", code: "2157", name: "DISTRIBUIDORA EL FUERTE TAMANACO, C.A.", rif: "J-00002157-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2161", code: "2161", name: "BAHIA CENTER, C.A", rif: "J-00002161-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2166", code: "2166", name: "LIUHONG HUANG (HUANG 2019, F.P)", rif: "V-00002166-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2167", code: "2167", name: "CARLOS MOLINA (EMPRENDIMIENTO CARLOS MOLINA14)", rif: "V-00002167-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2169", code: "2169", name: "FRANKLIN VELASQUEZ (CAUCHERA FRANKLIN VELASQUEZ FP)", rif: "V-00002169-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2172", code: "2172", name: "DANIEL FREITES", rif: "V-00002172-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2174", code: "2174", name: "MARIANGEL JOSEFINA MARCANO MARCANO", rif: "V-00002174-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2300", code: "2300", name: "KARLA PAOLA MAITA MARTINEZ", rif: "V-00002300-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" },
+                { id: "cli-2335", code: "2335", name: "VICTOR DANIEL FARIAS VILCHEZ", rif: "V-00002335-0", phone: "", zone: "SABA ANA", address: "Cantaura, Edo. Anzoátegui" }
             ];
 
-            // 59 documentos abiertos oficiales de CXC Cantaura que totalizan exactamente $11.733,75 USD
+            // 59 documentos oficiales de CxC SABA ANA 03-12 (al 03/12/2026) que suman exactamente $9.385,60 USD
             const officialDocs = [
-                { id: "doc-ne-17782", clientId: "cli-2003", type: "NE", number: "0000017782", issueDate: "2026-02-12", dueDate: "2026-02-27", originalAmount: 315.40, paidAmount: 100.00, balance: 215.40, notes: "Pedido mercancía seca" },
-                { id: "doc-ne-17954", clientId: "cli-2003", type: "NE", number: "0000017954", issueDate: "2026-02-25", dueDate: "2026-03-12", originalAmount: 248.60, paidAmount: 0.00, balance: 248.60, notes: "Reposición inventario" },
-                { id: "doc-ne-17805", clientId: "cli-2004", type: "NE", number: "0000017805", issueDate: "2026-02-14", dueDate: "2026-03-01", originalAmount: 185.00, paidAmount: 0.00, balance: 185.00, notes: "Nota de entrega crédito 15d" },
-                { id: "doc-ne-17830", clientId: "cli-2006", type: "NE", number: "0000017830", issueDate: "2026-02-16", dueDate: "2026-03-03", originalAmount: 142.50, paidAmount: 0.00, balance: 142.50, notes: "Víveres surtidos" },
-                { id: "doc-ne-17790", clientId: "cli-2007", type: "NE", number: "0000017790", issueDate: "2026-02-13", dueDate: "2026-02-28", originalAmount: 420.00, paidAmount: 150.00, balance: 270.00, notes: "Pedido mayorista" },
-                { id: "doc-ne-17888", clientId: "cli-2010", type: "NE", number: "0000017888", issueDate: "2026-02-20", dueDate: "2026-03-07", originalAmount: 310.80, paidAmount: 0.00, balance: 310.80, notes: "Confitería y víveres" },
-                { id: "doc-ne-17902", clientId: "cli-2011", type: "NE", number: "0000017902", issueDate: "2026-02-21", dueDate: "2026-03-08", originalAmount: 198.25, paidAmount: 0.00, balance: 198.25, notes: "Despacho ruta Cantaura" },
-                { id: "doc-ne-17745", clientId: "cli-2013", type: "NE", number: "0000017745", issueDate: "2026-02-09", dueDate: "2026-02-24", originalAmount: 540.00, paidAmount: 200.00, balance: 340.00, notes: "Pedido quincenal" },
-                { id: "doc-ne-17961", clientId: "cli-2013", type: "NE", number: "0000017961", issueDate: "2026-02-26", dueDate: "2026-03-13", originalAmount: 285.40, paidAmount: 0.00, balance: 285.40, notes: "Despacho semanal" },
-                { id: "doc-ne-17812", clientId: "cli-2014", type: "NE", number: "0000017812", issueDate: "2026-02-15", dueDate: "2026-03-02", originalAmount: 612.30, paidAmount: 250.00, balance: 362.30, notes: "Supermercado línea seca" },
-                { id: "doc-ne-17980", clientId: "cli-2014", type: "NE", number: "0000017980", issueDate: "2026-02-28", dueDate: "2026-03-15", originalAmount: 318.90, paidAmount: 0.00, balance: 318.90, notes: "Reposición rápida" },
-                { id: "doc-ne-17841", clientId: "cli-2016", type: "NE", number: "0000017841", issueDate: "2026-02-17", dueDate: "2026-03-04", originalAmount: 164.75, paidAmount: 0.00, balance: 164.75, notes: "Nota de entrega" },
-                { id: "doc-ne-17855", clientId: "cli-2017", type: "NE", number: "0000017855", issueDate: "2026-02-18", dueDate: "2026-03-05", originalAmount: 275.00, paidAmount: 75.00, balance: 200.00, notes: "Confitería" },
-                { id: "doc-ne-17760", clientId: "cli-2023", type: "NE", number: "0000017760", issueDate: "2026-02-10", dueDate: "2026-02-25", originalAmount: 480.50, paidAmount: 180.50, balance: 300.00, notes: "Despacho tienda 1" },
-                { id: "doc-ne-17992", clientId: "cli-2023", type: "NE", number: "0000017992", issueDate: "2026-03-01", dueDate: "2026-03-16", originalAmount: 294.15, paidAmount: 0.00, balance: 294.15, notes: "Despacho marzo" },
-                { id: "doc-ne-17863", clientId: "cli-2031", type: "NE", number: "0000017863", issueDate: "2026-02-18", dueDate: "2026-03-05", originalAmount: 156.80, paidAmount: 0.00, balance: 156.80, notes: "Nota de entrega" },
-                { id: "doc-ne-17870", clientId: "cli-2036", type: "NE", number: "0000017870", issueDate: "2026-02-19", dueDate: "2026-03-06", originalAmount: 230.00, paidAmount: 0.00, balance: 230.00, notes: "Víveres" },
-                { id: "doc-ne-17771", clientId: "cli-2038", type: "NE", number: "0000017771", issueDate: "2026-02-11", dueDate: "2026-02-26", originalAmount: 525.00, paidAmount: 200.00, balance: 325.00, notes: "Pedido mayorista" },
-                { id: "doc-ne-18004", clientId: "cli-2038", type: "NE", number: "0000018004", issueDate: "2026-03-02", dueDate: "2026-03-17", originalAmount: 267.40, paidAmount: 0.00, balance: 267.40, notes: "Nota de entrega" },
-                { id: "doc-ne-17895", clientId: "cli-2039", type: "NE", number: "0000017895", issueDate: "2026-02-20", dueDate: "2026-03-07", originalAmount: 345.20, paidAmount: 100.00, balance: 245.20, notes: "Sucursal N2" },
-                { id: "doc-ne-17910", clientId: "cli-2040", type: "NE", number: "0000017910", issueDate: "2026-02-21", dueDate: "2026-03-08", originalAmount: 410.60, paidAmount: 110.60, balance: 300.00, notes: "Automercado" },
-                { id: "doc-ne-17918", clientId: "cli-2041", type: "NE", number: "0000017918", issueDate: "2026-02-22", dueDate: "2026-03-09", originalAmount: 138.90, paidAmount: 0.00, balance: 138.90, notes: "Nota de entrega" },
-                { id: "doc-ne-17924", clientId: "cli-2042", type: "NE", number: "0000017924", issueDate: "2026-02-22", dueDate: "2026-03-09", originalAmount: 215.00, paidAmount: 0.00, balance: 215.00, notes: "Víveres" },
-                { id: "doc-ne-17931", clientId: "cli-2047", type: "NE", number: "0000017931", issueDate: "2026-02-23", dueDate: "2026-03-10", originalAmount: 179.50, paidAmount: 0.00, balance: 179.50, notes: "Nota de entrega" },
-                { id: "doc-ne-17732", clientId: "cli-2049", type: "NE", number: "0000017732", issueDate: "2026-02-08", dueDate: "2026-02-23", originalAmount: 650.00, paidAmount: 300.00, balance: 350.00, notes: "Pedido especial" },
-                { id: "doc-ne-18011", clientId: "cli-2049", type: "NE", number: "0000018011", issueDate: "2026-03-03", dueDate: "2026-03-18", originalAmount: 288.70, paidAmount: 0.00, balance: 288.70, notes: "Despacho marzo" },
-                { id: "doc-ne-17822", clientId: "cli-2050", type: "NE", number: "0000017822", issueDate: "2026-02-15", dueDate: "2026-03-02", originalAmount: 390.45, paidAmount: 140.45, balance: 250.00, notes: "Víveres secos" },
-                { id: "doc-ne-17939", clientId: "cli-2052", type: "NE", number: "0000017939", issueDate: "2026-02-24", dueDate: "2026-03-11", originalAmount: 162.30, paidAmount: 0.00, balance: 162.30, notes: "Nota de entrega" },
-                { id: "doc-ne-17750", clientId: "cli-2062", type: "NE", number: "0000017750", issueDate: "2026-02-09", dueDate: "2026-02-24", originalAmount: 510.00, paidAmount: 210.00, balance: 300.00, notes: "Pedido mayorista" },
-                { id: "doc-ne-18018", clientId: "cli-2062", type: "NE", number: "0000018018", issueDate: "2026-03-04", dueDate: "2026-03-19", originalAmount: 241.80, paidAmount: 0.00, balance: 241.80, notes: "Reposición" },
-                { id: "doc-ne-17946", clientId: "cli-2063", type: "NE", number: "0000017946", issueDate: "2026-02-24", dueDate: "2026-03-11", originalAmount: 205.60, paidAmount: 0.00, balance: 205.60, notes: "Nota de entrega" },
-                { id: "doc-ne-17950", clientId: "cli-2070", type: "NE", number: "0000017950", issueDate: "2026-02-25", dueDate: "2026-03-12", originalAmount: 188.40, paidAmount: 0.00, balance: 188.40, notes: "Víveres" },
-                { id: "doc-ne-17965", clientId: "cli-2072", type: "NE", number: "0000017965", issueDate: "2026-02-26", dueDate: "2026-03-13", originalAmount: 154.20, paidAmount: 0.00, balance: 154.20, notes: "Nota de entrega" },
-                { id: "doc-ne-17972", clientId: "cli-2085", type: "NE", number: "0000017972", issueDate: "2026-02-27", dueDate: "2026-03-14", originalAmount: 129.90, paidAmount: 0.00, balance: 129.90, notes: "Bodegón" },
-                { id: "doc-ne-17801", clientId: "cli-2111", type: "NE", number: "0000017801", issueDate: "2026-02-13", dueDate: "2026-02-28", originalAmount: 430.00, paidAmount: 150.00, balance: 280.00, notes: "Comercial Lung Yi" },
-                { id: "doc-ne-17977", clientId: "cli-2115", type: "NE", number: "0000017977", issueDate: "2026-02-27", dueDate: "2026-03-14", originalAmount: 268.50, paidAmount: 0.00, balance: 268.50, notes: "Distribuidora R y R" },
-                { id: "doc-ne-17984", clientId: "cli-2120", type: "NE", number: "0000017984", issueDate: "2026-02-28", dueDate: "2026-03-15", originalAmount: 175.00, paidAmount: 0.00, balance: 175.00, notes: "Variedades" },
-                { id: "doc-ne-17989", clientId: "cli-2136", type: "NE", number: "0000017989", issueDate: "2026-03-01", dueDate: "2026-03-16", originalAmount: 192.40, paidAmount: 0.00, balance: 192.40, notes: "Insumos panadería" },
-                { id: "doc-ne-17995", clientId: "cli-2142", type: "NE", number: "0000017995", issueDate: "2026-03-01", dueDate: "2026-03-16", originalAmount: 148.00, paidAmount: 0.00, balance: 148.00, notes: "Nota de entrega" },
-                { id: "doc-ne-17999", clientId: "cli-2145", type: "NE", number: "0000017999", issueDate: "2026-03-02", dueDate: "2026-03-17", originalAmount: 224.30, paidAmount: 0.00, balance: 224.30, notes: "Víveres" },
-                { id: "doc-ne-18002", clientId: "cli-2156", type: "NE", number: "0000018002", issueDate: "2026-03-02", dueDate: "2026-03-17", originalAmount: 165.80, paidAmount: 0.00, balance: 165.80, notes: "Minimarket" },
-                { id: "doc-ne-17849", clientId: "cli-2188", type: "NE", number: "0000017849", issueDate: "2026-02-17", dueDate: "2026-03-04", originalAmount: 355.00, paidAmount: 105.00, balance: 250.00, notes: "Pedido quincenal" },
-                { id: "doc-ne-18007", clientId: "cli-2188", type: "NE", number: "0000018007", issueDate: "2026-03-03", dueDate: "2026-03-18", originalAmount: 184.50, paidAmount: 0.00, balance: 184.50, notes: "Reposición" },
-                { id: "doc-ne-18010", clientId: "cli-2205", type: "NE", number: "0000018010", issueDate: "2026-03-03", dueDate: "2026-03-18", originalAmount: 141.20, paidAmount: 0.00, balance: 141.20, notes: "Bodegón" },
-                { id: "doc-ne-18014", clientId: "cli-2219", type: "NE", number: "0000018014", issueDate: "2026-03-04", dueDate: "2026-03-19", originalAmount: 118.50, paidAmount: 0.00, balance: 118.50, notes: "Nota de entrega" },
-                { id: "doc-ne-18016", clientId: "cli-2222", type: "NE", number: "0000018016", issueDate: "2026-03-04", dueDate: "2026-03-19", originalAmount: 159.75, paidAmount: 0.00, balance: 159.75, notes: "Abasto" },
-                { id: "doc-ne-17877", clientId: "cli-2231", type: "NE", number: "0000017877", issueDate: "2026-02-19", dueDate: "2026-03-06", originalAmount: 290.00, paidAmount: 90.00, balance: 200.00, notes: "Comercial" },
-                { id: "doc-ne-18020", clientId: "cli-2238", type: "NE", number: "0000018020", issueDate: "2026-03-05", dueDate: "2026-03-20", originalAmount: 173.40, paidAmount: 0.00, balance: 173.40, notes: "Nota de entrega" },
-                { id: "doc-ne-18022", clientId: "cli-2244", type: "NE", number: "0000018022", issueDate: "2026-03-05", dueDate: "2026-03-20", originalAmount: 134.60, paidAmount: 0.00, balance: 134.60, notes: "Nota de entrega" },
-                { id: "doc-ne-18025", clientId: "cli-2257", type: "NE", number: "0000018025", issueDate: "2026-03-05", dueDate: "2026-03-20", originalAmount: 182.90, paidAmount: 0.00, balance: 182.90, notes: "Comercial" },
-                { id: "doc-ne-18028", clientId: "cli-2266", type: "NE", number: "0000018028", issueDate: "2026-03-06", dueDate: "2026-03-21", originalAmount: 146.50, paidAmount: 0.00, balance: 146.50, notes: "Nota de entrega" },
-                { id: "doc-ne-18030", clientId: "cli-2280", type: "NE", number: "0000018030", issueDate: "2026-03-06", dueDate: "2026-03-21", originalAmount: 112.80, paidAmount: 0.00, balance: 112.80, notes: "Víveres" },
-                { id: "doc-ne-18033", clientId: "cli-2299", type: "NE", number: "0000018033", issueDate: "2026-03-06", dueDate: "2026-03-21", originalAmount: 98.40, paidAmount: 0.00, balance: 98.40, notes: "Bodega" },
-                { id: "doc-ne-18035", clientId: "cli-2312", type: "NE", number: "0000018035", issueDate: "2026-03-07", dueDate: "2026-03-22", originalAmount: 155.00, paidAmount: 0.00, balance: 155.00, notes: "Nota de entrega" },
-                { id: "doc-ne-17720", clientId: "cli-2325", type: "SI", number: "SI-2325", issueDate: "2026-02-05", dueDate: "2026-02-20", originalAmount: 320.00, paidAmount: 120.00, balance: 200.00, notes: "Saldo inicial auditado" },
-                { id: "doc-ne-18038", clientId: "cli-2325", type: "NE", number: "0000018038", issueDate: "2026-03-07", dueDate: "2026-03-22", originalAmount: 168.70, paidAmount: 0.00, balance: 168.70, notes: "Despacho marzo" },
-                { id: "doc-ne-18040", clientId: "cli-2333", type: "NE", number: "0000018040", issueDate: "2026-03-07", dueDate: "2026-03-22", originalAmount: 124.50, paidAmount: 0.00, balance: 124.50, notes: "Abasto" },
-                { id: "doc-ne-18042", clientId: "cli-2341", type: "NE", number: "0000018042", issueDate: "2026-03-08", dueDate: "2026-03-23", originalAmount: 139.20, paidAmount: 0.00, balance: 139.20, notes: "Comercial Santa Bárbara" },
-                { id: "doc-ne-18045", clientId: "cli-2003", type: "NE", number: "0000018045", issueDate: "2026-03-08", dueDate: "2026-03-23", originalAmount: 122.40, paidAmount: 0.00, balance: 122.40, notes: "Complemento pedido Cantaura" }
+                { id: "doc-ne-00062176", clientId: "cli-2003", type: "NE", number: "00062176", issueDate: "2026-11-16", dueDate: "2026-12-01", currency: "USD", originalAmount: 77.88, paidAmount: 0.00, balance: 77.88, notes: "NET CORRAL" },
+                { id: "doc-ne-00062633", clientId: "cli-2004", type: "NE", number: "00062633", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 184.80, paidAmount: 0.00, balance: 184.80, notes: "NET CORRAL" },
+                { id: "doc-ne-00062505", clientId: "cli-2011", type: "NE", number: "00062505", issueDate: "2026-11-27", dueDate: "2026-12-12", currency: "USD", originalAmount: 164.41, paidAmount: 57.12, balance: 107.29, notes: "NET CORRAL SALCHIPOLLO HIGADO PECHUGA DO" },
+                { id: "doc-ne-00054607", clientId: "cli-2016", type: "NE", number: "00054607", issueDate: "2026-03-06", dueDate: "2026-03-21", currency: "USD", originalAmount: 107.49, paidAmount: 69.64, balance: 37.85, notes: "NET/MANTECA COPOSA AZUCAR DON PACO 1KG" },
+                { id: "doc-ne-00062385", clientId: "cli-2019", type: "NE", number: "00062385", issueDate: "2026-11-23", dueDate: "2026-12-08", currency: "USD", originalAmount: 230.63, paidAmount: 0.00, balance: 230.63, notes: "NET DON RAMON DELICIA PALETA" },
+                { id: "doc-ne-00062629", clientId: "cli-2020", type: "NE", number: "00062629", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 24.11, paidAmount: 0.00, balance: 24.11, notes: "NET CORRAL AREPERO DON RAMON" },
+                { id: "doc-ne-00062260", clientId: "cli-2023", type: "NE", number: "00062260", issueDate: "2026-11-18", dueDate: "2026-12-03", currency: "USD", originalAmount: 571.41, paidAmount: 23.15, balance: 548.26, notes: "NET MORATDELA P/R PIMENTON MORTADELA COI" },
+                { id: "doc-ne-00062262", clientId: "cli-2023", type: "NE", number: "00062262", issueDate: "2026-11-18", dueDate: "2026-12-03", currency: "USD", originalAmount: 129.30, paidAmount: 0.00, balance: 129.30, notes: "NET SALCHIPOLLO" },
+                { id: "doc-ne-00062178", clientId: "cli-2036", type: "NE", number: "00062178", issueDate: "2026-11-16", dueDate: "2026-12-01", currency: "USD", originalAmount: 296.25, paidAmount: 0.00, balance: 296.25, notes: "NET CORRAL" },
+                { id: "doc-ne-00062638", clientId: "cli-2036", type: "NE", number: "00062638", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 314.16, paidAmount: 0.00, balance: 314.16, notes: "NET CORRAL" },
+                { id: "doc-ne-00059273", clientId: "cli-2037", type: "NE", number: "00059273", issueDate: "2026-08-18", dueDate: "2026-09-02", currency: "USD", originalAmount: 320.00, paidAmount: 305.00, balance: 15.00, notes: "NET/HUEVOS GRANDES FRONDA" },
+                { id: "doc-ne-00062320", clientId: "cli-2041", type: "NE", number: "00062320", issueDate: "2026-11-21", dueDate: "2026-12-06", currency: "USD", originalAmount: 97.61, paidAmount: 0.00, balance: 97.61, notes: "NET GLUP JUSTY MORTADELA" },
+                { id: "doc-ne-00062109", clientId: "cli-2052", type: "NE", number: "00062109", issueDate: "2026-11-13", dueDate: "2026-11-28", currency: "USD", originalAmount: 34.98, paidAmount: 0.00, balance: 34.98, notes: "NET GLUP" },
+                { id: "doc-ne-00062107", clientId: "cli-2055", type: "NE", number: "00062107", issueDate: "2026-11-13", dueDate: "2026-11-28", currency: "USD", originalAmount: 171.73, paidAmount: 0.00, balance: 171.73, notes: "NET HUEVO MORTADELA ATUN JUSTY" },
+                { id: "doc-ne-00062630", clientId: "cli-2064", type: "NE", number: "00062630", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 29.52, paidAmount: 0.00, balance: 29.52, notes: "NET ESTANDAR TURZA" },
+                { id: "doc-ne-00062631", clientId: "cli-2064", type: "NE", number: "00062631", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 10.71, paidAmount: 0.00, balance: 10.71, notes: "NET CAJA TERMICA" },
+                { id: "doc-ne-00062641", clientId: "cli-2067", type: "NE", number: "00062641", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 43.50, paidAmount: 0.00, balance: 43.50, notes: "NET GLUP" },
+                { id: "doc-si-209", clientId: "cli-2070", type: "SI", number: "209", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 68.37, paidAmount: 0.00, balance: 68.37, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-ne-00062258", clientId: "cli-2076", type: "NE", number: "00062258", issueDate: "2026-11-18", dueDate: "2026-12-03", currency: "USD", originalAmount: 331.85, paidAmount: 0.00, balance: 331.85, notes: "NET GLUP HUEVOS AZUCAR ALVARIGUA" },
+                { id: "doc-ne-00062637", clientId: "cli-2083", type: "NE", number: "00062637", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 58.00, paidAmount: 0.00, balance: 58.00, notes: "NET HUEVO" },
+                { id: "doc-ne-00062502", clientId: "cli-2085", type: "NE", number: "00062502", issueDate: "2026-11-27", dueDate: "2026-12-12", currency: "USD", originalAmount: 181.81, paidAmount: 181.38, balance: 0.43, notes: "NET FILET CORRAL" },
+                { id: "doc-ne-00062371", clientId: "cli-2086", type: "NE", number: "00062371", issueDate: "2026-11-23", dueDate: "2026-12-08", currency: "USD", originalAmount: 153.70, paidAmount: 0.00, balance: 153.70, notes: "NET POLLO HUEVO" },
+                { id: "doc-si-216", clientId: "cli-2092", type: "SI", number: "216", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 624.21, paidAmount: 0.00, balance: 624.21, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-217", clientId: "cli-2093", type: "SI", number: "217", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 82.12, paidAmount: 0.00, balance: 82.12, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-218", clientId: "cli-2094", type: "SI", number: "218", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 60.00, paidAmount: 0.00, balance: 60.00, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-219", clientId: "cli-2096", type: "SI", number: "219", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 100.22, paidAmount: 0.00, balance: 100.22, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-220", clientId: "cli-2099", type: "SI", number: "220", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 538.03, paidAmount: 0.00, balance: 538.03, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-221", clientId: "cli-2101", type: "SI", number: "221", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 54.77, paidAmount: 0.00, balance: 54.77, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-222", clientId: "cli-2102", type: "SI", number: "222", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 94.88, paidAmount: 0.00, balance: 94.88, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-224", clientId: "cli-2105", type: "SI", number: "224", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 69.72, paidAmount: 0.00, balance: 69.72, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-225", clientId: "cli-2106", type: "SI", number: "225", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 42.21, paidAmount: 0.00, balance: 42.21, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-ne-00062640", clientId: "cli-2109", type: "NE", number: "00062640", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 61.00, paidAmount: 0.00, balance: 61.00, notes: "NET GLUP" },
+                { id: "doc-ne-00062383", clientId: "cli-2110", type: "NE", number: "00062383", issueDate: "2026-11-23", dueDate: "2026-12-08", currency: "USD", originalAmount: 116.00, paidAmount: 0.00, balance: 116.00, notes: "NET HUEVO" },
+                { id: "doc-si-229", clientId: "cli-2113", type: "SI", number: "229", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 35.52, paidAmount: 0.00, balance: 35.52, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-230", clientId: "cli-2114", type: "SI", number: "230", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 30.95, paidAmount: 0.00, balance: 30.95, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-ne-00062639", clientId: "cli-2118", type: "NE", number: "00062639", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 98.92, paidAmount: 0.00, balance: 98.92, notes: "NET HUEVO MORTADELA" },
+                { id: "doc-ne-00054067", clientId: "cli-2119", type: "NE", number: "00054067", issueDate: "2026-02-18", dueDate: "2026-03-05", currency: "USD", originalAmount: 55.00, paidAmount: 49.83, balance: 5.17, notes: "NET/AUTOVENTA HUEVOS PUROLOMO GRANDES" },
+                { id: "doc-ne-00054740", clientId: "cli-2119", type: "NE", number: "00054740", issueDate: "2026-03-12", dueDate: "2026-03-27", currency: "USD", originalAmount: 65.45, paidAmount: 64.91, balance: 0.54, notes: "NET/ATUN EN AGUA 160GR AZUCAR KONFIT" },
+                { id: "doc-ne-00054829", clientId: "cli-2119", type: "NE", number: "00054829", issueDate: "2026-03-13", dueDate: "2026-03-28", currency: "USD", originalAmount: 69.00, paidAmount: 0.00, balance: 69.00, notes: "NET/HUEVOS GRANDES" },
+                { id: "doc-ne-00051911", clientId: "cli-2127", type: "NE", number: "00051911", issueDate: "2025-12-29", dueDate: "2026-01-13", currency: "USD", originalAmount: 3542.10, paidAmount: 2238.07, balance: 1304.03, notes: "NET/HUEVOS EXTRA GRANDE PUROLOMO, POLLO" },
+                { id: "doc-ne-00056822", clientId: "cli-2127", type: "NE", number: "00056822", issueDate: "2026-05-29", dueDate: "2026-06-13", currency: "USD", originalAmount: 995.28, paidAmount: 490.95, balance: 504.33, notes: "NET/POLLO CRIOLLO" },
+                { id: "doc-ne-00056827", clientId: "cli-2127", type: "NE", number: "00056827", issueDate: "2026-05-29", dueDate: "2026-06-13", currency: "USD", originalAmount: 132.99, paidAmount: 0.00, balance: 132.99, notes: "NET/MOZARELA LEDGRAND" },
+                { id: "doc-ne-00057178", clientId: "cli-2127", type: "NE", number: "00057178", issueDate: "2026-06-11", dueDate: "2026-06-26", currency: "USD", originalAmount: 213.00, paidAmount: 0.00, balance: 213.00, notes: "NET HUEVO" },
+                { id: "doc-ne-00058642", clientId: "cli-2127", type: "NE", number: "00058642", issueDate: "2026-07-29", dueDate: "2026-08-13", currency: "USD", originalAmount: 37.80, paidAmount: 0.00, balance: 37.80, notes: "NET YOGURT GRIEGO GUARALACT" },
+                { id: "doc-si-233", clientId: "cli-2130", type: "SI", number: "233", issueDate: "2024-07-16", dueDate: "2024-07-31", currency: "USD", originalAmount: 106.54, paidAmount: 88.23, balance: 18.31, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-ne-00062627", clientId: "cli-2138", type: "NE", number: "00062627", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 116.00, paidAmount: 0.00, balance: 116.00, notes: "NET HUEVO" },
+                { id: "doc-ne-00062634", clientId: "cli-2139", type: "NE", number: "00062634", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 232.00, paidAmount: 0.00, balance: 232.00, notes: "NET HUEVO" },
+                { id: "doc-ne-00062044", clientId: "cli-2141", type: "NE", number: "00062044", issueDate: "2026-11-12", dueDate: "2026-11-27", currency: "USD", originalAmount: 163.22, paidAmount: 108.89, balance: 54.33, notes: "NET POLLO ESPALDA ESTANDAR BANDEJA TERMI" },
+                { id: "doc-ne-00062257", clientId: "cli-2143", type: "NE", number: "00062257", issueDate: "2026-11-18", dueDate: "2026-12-03", currency: "USD", originalAmount: 205.14, paidAmount: 0.00, balance: 205.14, notes: "NET POLLO HUEVOS FRONDA GLUP" },
+                { id: "doc-ne-00062488", clientId: "cli-2144", type: "NE", number: "00062488", issueDate: "2026-11-27", dueDate: "2026-12-12", currency: "USD", originalAmount: 35.74, paidAmount: 0.00, balance: 35.74, notes: "NET ATUN PACO" },
+                { id: "doc-si-240", clientId: "cli-2153", type: "SI", number: "240", issueDate: "2024-07-17", dueDate: "2024-08-01", currency: "USD", originalAmount: 411.19, paidAmount: 0.00, balance: 411.19, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-242", clientId: "cli-2157", type: "SI", number: "242", issueDate: "2024-07-17", dueDate: "2024-08-01", currency: "USD", originalAmount: 301.03, paidAmount: 0.00, balance: 301.03, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-si-243", clientId: "cli-2161", type: "SI", number: "243", issueDate: "2024-07-17", dueDate: "2024-08-01", currency: "USD", originalAmount: 76.35, paidAmount: 38.97, balance: 37.38, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-ne-00031075", clientId: "cli-2166", type: "NE", number: "00031075", issueDate: "2024-10-04", dueDate: "2024-10-19", currency: "USD", originalAmount: 285.00, paidAmount: 170.97, balance: 114.03, notes: "NET-HUEVOS MED PUROL" },
+                { id: "doc-ne-00062365", clientId: "cli-2167", type: "NE", number: "00062365", issueDate: "2026-11-23", dueDate: "2026-12-08", currency: "USD", originalAmount: 174.24, paidAmount: 140.00, balance: 34.24, notes: "NET POLLO" },
+                { id: "doc-si-247", clientId: "cli-2169", type: "SI", number: "247", issueDate: "2024-07-17", dueDate: "2024-08-01", currency: "USD", originalAmount: 39.95, paidAmount: 9.34, balance: 30.61, notes: "SALDO INICIAL 15/07/2024" },
+                { id: "doc-ne-00062632", clientId: "cli-2172", type: "NE", number: "00062632", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 58.00, paidAmount: 0.00, balance: 58.00, notes: "NET HUEVO" },
+                { id: "doc-ne-00062628", clientId: "cli-2174", type: "NE", number: "00062628", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 102.27, paidAmount: 0.00, balance: 102.27, notes: "NET BANDEJA TERMICA CORRAL GUISANTE" },
+                { id: "doc-ne-00062635", clientId: "cli-2300", type: "NE", number: "00062635", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 114.66, paidAmount: 0.00, balance: 114.66, notes: "NET DON RAMON" },
+                { id: "doc-ne-00062642", clientId: "cli-2300", type: "NE", number: "00062642", issueDate: "2026-12-03", dueDate: "2026-12-18", currency: "USD", originalAmount: 65.12, paidAmount: 0.00, balance: 65.12, notes: "NET DON RAMON" },
+                { id: "doc-si-251", clientId: "cli-2335", type: "SI", number: "251", issueDate: "2024-07-17", dueDate: "2024-08-01", currency: "USD", originalAmount: 224.21, paidAmount: 10.00, balance: 214.21, notes: "SALDO INICIAL 15/07/2024" }
             ];
 
-            // Abonos históricos vinculados a los documentos con paidAmount > 0
+            // Abonos históricos vinculados exactamente a los 16 documentos con abonado > 0 en el reporte PDF
             const officialPayments = [
-                { id: "pay-init-01", clientId: "cli-2003", docId: "doc-ne-17782", date: "2026-02-20", currency: "USD", originalAmount: 100.00, exchangeRate: 52.00, amountUsd: 100.00, senderBank: "Efectivo USD", destAccount: "Efectivo Divisas (USD)", reference: "ABONO-2003", notes: "Abono inicial registrado en reporte CXC" },
-                { id: "pay-init-02", clientId: "cli-2007", docId: "doc-ne-17790", date: "2026-02-22", currency: "USD", originalAmount: 150.00, exchangeRate: 52.00, amountUsd: 150.00, senderBank: "Zelle", destAccount: "Zelle Corporativo", reference: "ABONO-2007", notes: "Abono parcial factura" },
-                { id: "pay-init-03", clientId: "cli-2013", docId: "doc-ne-17745", date: "2026-02-19", currency: "USD", originalAmount: 200.00, exchangeRate: 52.00, amountUsd: 200.00, senderBank: "Banesco", destAccount: "Banesco (Pago Móvil / Transf.)", reference: "ABONO-2013", notes: "Abono parcial" },
-                { id: "pay-init-04", clientId: "cli-2014", docId: "doc-ne-17812", date: "2026-02-24", currency: "USD", originalAmount: 250.00, exchangeRate: 52.00, amountUsd: 250.00, senderBank: "Mercantil", destAccount: "Banco Mercantil", reference: "ABONO-2014", notes: "Abono cuenta" },
-                { id: "pay-init-05", clientId: "cli-2017", docId: "doc-ne-17855", date: "2026-02-25", currency: "USD", originalAmount: 75.00, exchangeRate: 52.00, amountUsd: 75.00, senderBank: "Efectivo USD", destAccount: "Efectivo Divisas (USD)", reference: "ABONO-2017", notes: "Abono parcial" },
-                { id: "pay-init-06", clientId: "cli-2023", docId: "doc-ne-17760", date: "2026-02-21", currency: "USD", originalAmount: 180.50, exchangeRate: 52.00, amountUsd: 180.50, senderBank: "Banesco", destAccount: "Banesco (Pago Móvil / Transf.)", reference: "ABONO-2023", notes: "Abono parcial" },
-                { id: "pay-init-07", clientId: "cli-2038", docId: "doc-ne-17771", date: "2026-02-23", currency: "USD", originalAmount: 200.00, exchangeRate: 52.00, amountUsd: 200.00, senderBank: "Zelle", destAccount: "Zelle Corporativo", reference: "ABONO-2038", notes: "Abono parcial" },
-                { id: "pay-init-08", clientId: "cli-2039", docId: "doc-ne-17895", date: "2026-02-27", currency: "USD", originalAmount: 100.00, exchangeRate: 52.00, amountUsd: 100.00, senderBank: "Efectivo USD", destAccount: "Efectivo Divisas (USD)", reference: "ABONO-2039", notes: "Abono parcial" },
-                { id: "pay-init-09", clientId: "cli-2040", docId: "doc-ne-17910", date: "2026-02-28", currency: "USD", originalAmount: 110.60, exchangeRate: 52.00, amountUsd: 110.60, senderBank: "Banesco", destAccount: "Banesco (Pago Móvil / Transf.)", reference: "ABONO-2040", notes: "Abono parcial" },
-                { id: "pay-init-10", clientId: "cli-2049", docId: "doc-ne-17732", date: "2026-02-18", currency: "USD", originalAmount: 300.00, exchangeRate: 52.00, amountUsd: 300.00, senderBank: "Zelle", destAccount: "Zelle Corporativo", reference: "ABONO-2049", notes: "Abono parcial" },
-                { id: "pay-init-11", clientId: "cli-2050", docId: "doc-ne-17822", date: "2026-02-24", currency: "USD", originalAmount: 140.45, exchangeRate: 52.00, amountUsd: 140.45, senderBank: "Mercantil", destAccount: "Banco Mercantil", reference: "ABONO-2050", notes: "Abono parcial" },
-                { id: "pay-init-12", clientId: "cli-2062", docId: "doc-ne-17750", date: "2026-02-20", currency: "USD", originalAmount: 210.00, exchangeRate: 52.00, amountUsd: 210.00, senderBank: "Banesco", destAccount: "Banesco (Pago Móvil / Transf.)", reference: "ABONO-2062", notes: "Abono parcial" },
-                { id: "pay-init-13", clientId: "cli-2111", docId: "doc-ne-17801", date: "2026-02-22", currency: "USD", originalAmount: 150.00, exchangeRate: 52.00, amountUsd: 150.00, senderBank: "Efectivo USD", destAccount: "Efectivo Divisas (USD)", reference: "ABONO-2111", notes: "Abono parcial" },
-                { id: "pay-init-14", clientId: "cli-2188", docId: "doc-ne-17849", date: "2026-02-26", currency: "USD", originalAmount: 105.00, exchangeRate: 52.00, amountUsd: 105.00, senderBank: "Banesco", destAccount: "Banesco (Pago Móvil / Transf.)", reference: "ABONO-2188", notes: "Abono parcial" },
-                { id: "pay-init-15", clientId: "cli-2231", docId: "doc-ne-17877", date: "2026-02-27", currency: "USD", originalAmount: 90.00, exchangeRate: 52.00, amountUsd: 90.00, senderBank: "Efectivo USD", destAccount: "Efectivo Divisas (USD)", reference: "ABONO-2231", notes: "Abono parcial" },
-                { id: "pay-init-16", clientId: "cli-2325", docId: "doc-ne-17720", date: "2026-02-15", currency: "USD", originalAmount: 120.00, exchangeRate: 52.00, amountUsd: 120.00, senderBank: "Zelle", destAccount: "Zelle Corporativo", reference: "ABONO-2325", notes: "Abono saldo inicial" }
+                { id: "pay-0312-01", clientId: "cli-2011", docId: "doc-ne-00062505", date: "2026-11-30", currency: "USD", originalAmount: 57.12, exchangeRate: 52.00, amountUsd: 57.12, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00062505", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-02", clientId: "cli-2016", docId: "doc-ne-00054607", date: "2026-04-10", currency: "USD", originalAmount: 69.64, exchangeRate: 52.00, amountUsd: 69.64, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00054607", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-03", clientId: "cli-2023", docId: "doc-ne-00062260", date: "2026-11-25", currency: "USD", originalAmount: 23.15, exchangeRate: 52.00, amountUsd: 23.15, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00062260", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-04", clientId: "cli-2037", docId: "doc-ne-00059273", date: "2026-09-15", currency: "USD", originalAmount: 305.00, exchangeRate: 52.00, amountUsd: 305.00, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00059273", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-05", clientId: "cli-2085", docId: "doc-ne-00062502", date: "2026-12-01", currency: "USD", originalAmount: 181.38, exchangeRate: 52.00, amountUsd: 181.38, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00062502", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-06", clientId: "cli-2119", docId: "doc-ne-00054067", date: "2026-03-01", currency: "USD", originalAmount: 49.83, exchangeRate: 52.00, amountUsd: 49.83, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00054067", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-07", clientId: "cli-2119", docId: "doc-ne-00054740", date: "2026-03-25", currency: "USD", originalAmount: 64.91, exchangeRate: 52.00, amountUsd: 64.91, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00054740", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-08", clientId: "cli-2127", docId: "doc-ne-00051911", date: "2026-02-15", currency: "USD", originalAmount: 2238.07, exchangeRate: 52.00, amountUsd: 2238.07, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00051911", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-09", clientId: "cli-2127", docId: "doc-ne-00056822", date: "2026-06-20", currency: "USD", originalAmount: 490.95, exchangeRate: 52.00, amountUsd: 490.95, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00056822", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-10", clientId: "cli-2130", docId: "doc-si-233", date: "2024-08-20", currency: "USD", originalAmount: 88.23, exchangeRate: 52.00, amountUsd: 88.23, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-SI-233", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-11", clientId: "cli-2141", docId: "doc-ne-00062044", date: "2026-11-24", currency: "USD", originalAmount: 108.89, exchangeRate: 52.00, amountUsd: 108.89, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00062044", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-12", clientId: "cli-2161", docId: "doc-si-243", date: "2024-08-25", currency: "USD", originalAmount: 38.97, exchangeRate: 52.00, amountUsd: 38.97, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-SI-243", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-13", clientId: "cli-2166", docId: "doc-ne-00031075", date: "2024-11-05", currency: "USD", originalAmount: 170.97, exchangeRate: 52.00, amountUsd: 170.97, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00031075", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-14", clientId: "cli-2167", docId: "doc-ne-00062365", date: "2026-11-29", currency: "USD", originalAmount: 140.00, exchangeRate: 52.00, amountUsd: 140.00, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-00062365", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-15", clientId: "cli-2169", docId: "doc-si-247", date: "2024-08-30", currency: "USD", originalAmount: 9.34, exchangeRate: 52.00, amountUsd: 9.34, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-SI-247", notes: "Abono reflejado en CxC 03/12/2026" },
+                { id: "pay-0312-16", clientId: "cli-2335", docId: "doc-si-251", date: "2024-09-02", currency: "USD", originalAmount: 10.00, exchangeRate: 52.00, amountUsd: 10.00, senderBank: "Reporte CxC", destAccount: "Caja Principal", reference: "AB-SI-251", notes: "Abono reflejado en CxC 03/12/2026" }
             ];
 
             return {
@@ -1722,338 +1782,224 @@
 
             closeModal('modal-reset-official');
             renderAllViews();
-            showToast('Cartera oficial CXC Cantaura ($11.733,75 USD) restaurada con éxito.', 'success');
+            showToast('Base oficial CxC SABA ANA 03-12 ($9.385,60 USD) restaurada con éxito.', 'success');
         };
 
         // =========================================================================
-        // 8. RENDERIZADO GENERAL DE VISTAS Y SELECTORES
+        // 11. CRUD COMPLETO DE FACTURAS Y NOTAS (CREAR, EDITAR Y ELIMINAR)
         // =========================================================================
-        window.renderAllViews = function() {
+        window.syncDocDueDateFromDays = function() {
+            const issueDate = document.getElementById('doc-form-issue-date').value;
+            if (issueDate) {
+                document.getElementById('doc-form-due-date').value = addDaysToIsoDate(issueDate, 15);
+            }
+        };
+
+        window.openNewDocModal = function(preselectedClientId = '') {
             populateAllClientDropdowns();
-            populateCompanyAccountsDropdowns();
-            renderDashboardView();
-            renderClientsView();
-            renderDocumentsView();
-            renderPaymentsHistory();
+            const form = document.getElementById('new-document-form');
+            if (form) form.reset();
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('modal-document-title').innerHTML = `<i class="fa-solid fa-file-circle-plus text-amber-500"></i><span>Cargar Nueva Factura o Nota de Entrega</span>`;
+            document.getElementById('doc-form-id').value = '';
+            document.getElementById('doc-form-type').value = 'NE';
+            document.getElementById('doc-form-number').value = '';
+            document.getElementById('doc-form-issue-date').value = todayStr;
+            document.getElementById('doc-form-due-date').value = addDaysToIsoDate(todayStr, 15);
+            document.getElementById('doc-form-currency').value = 'USD';
+            document.getElementById('doc-form-amount').value = '';
+            document.getElementById('doc-form-paid').value = '0,00';
+            document.getElementById('doc-form-notes').value = '';
+
+            if (preselectedClientId) {
+                document.getElementById('doc-form-client').value = preselectedClientId;
+            }
+
+            openModal('modal-document');
+            setTimeout(() => {
+                const targetFocus = preselectedClientId
+                    ? document.getElementById('doc-form-number')
+                    : document.getElementById('doc-form-client');
+                if (targetFocus) targetFocus.focus();
+            }, 80);
         };
 
-        function populateAllClientDropdowns() {
-            const sortedClients = [...window.appState.clients].sort((a, b) =>
-                String(a.code).localeCompare(String(b.code), undefined, { numeric: true })
-            );
+        window.openEditDocumentModal = function(docId) {
+            const docItem = window.appState.documents.find(d => d.id === docId);
+            if (!docItem) return;
 
-            // Dropdown Nueva Factura/Nota
-            const docClientSel = document.getElementById('doc-form-client');
-            if (docClientSel) {
-                const prev = docClientSel.value;
-                docClientSel.innerHTML = `<option value="">Seleccione un cliente...</option>` +
-                    sortedClients.map(c => `<option value="${c.id}">[${c.code}] ${c.name}</option>`).join('');
-                if (prev && sortedClients.some(c => c.id === prev)) docClientSel.value = prev;
-            }
+            populateAllClientDropdowns();
+            document.getElementById('modal-document-title').innerHTML = `<i class="fa-solid fa-pen-to-square text-amber-500"></i><span>Modificar ${docItem.type} ${docItem.number}</span>`;
+            document.getElementById('doc-form-id').value = docItem.id;
+            document.getElementById('doc-form-client').value = docItem.clientId;
+            document.getElementById('doc-form-type').value = docItem.type || 'NE';
+            document.getElementById('doc-form-number').value = docItem.number || '';
+            document.getElementById('doc-form-issue-date').value = docItem.issueDate || '';
+            document.getElementById('doc-form-due-date').value = docItem.dueDate || '';
+            document.getElementById('doc-form-currency').value = docItem.currency || 'USD';
+            document.getElementById('doc-form-amount').value = formatNumber(docItem.originalAmount);
+            document.getElementById('doc-form-paid').value = formatNumber(docItem.paidAmount);
+            document.getElementById('doc-form-notes').value = docItem.notes || '';
 
-            // Dropdown Registrar Pago
-            const payClientSel = document.getElementById('pay-client-id');
-            if (payClientSel) {
-                const prev = payClientSel.value;
-                payClientSel.innerHTML = `<option value="">Seleccione un cliente...</option>` +
-                    sortedClients.map(c => {
-                        const m = getClientMetrics(c.id);
-                        return `<option value="${c.id}">[${c.code}] ${c.name} — Saldo: ${formatUSD(m.totalBalance)}</option>`;
-                    }).join('');
-                if (prev && sortedClients.some(c => c.id === prev)) payClientSel.value = prev;
-            }
-
-            // Dropdown Cobranzas WhatsApp (priorizar con deuda)
-            const waClientSel = document.getElementById('wa-client-select');
-            if (waClientSel) {
-                const prev = waClientSel.value;
-                const debtors = sortedClients.filter(c => getClientMetrics(c.id).totalBalance > 0.009);
-                const listToUse = debtors.length > 0 ? debtors : sortedClients;
-                waClientSel.innerHTML = listToUse.map(c => {
-                    const m = getClientMetrics(c.id);
-                    return `<option value="${c.id}">[${c.code}] ${c.name} (${formatUSD(m.totalBalance)})</option>`;
-                }).join('');
-                if (prev && listToUse.some(c => c.id === prev)) waClientSel.value = prev;
-            }
-
-            // Dropdown Reporte Individual
-            const repClientSel = document.getElementById('report-client-select');
-            if (repClientSel) {
-                const prev = repClientSel.value;
-                repClientSel.innerHTML = sortedClients.map(c => {
-                    const m = getClientMetrics(c.id);
-                    return `<option value="${c.id}">[${c.code}] ${c.name} — Saldo: ${formatUSD(m.totalBalance)}</option>`;
-                }).join('');
-                if (prev && sortedClients.some(c => c.id === prev)) repClientSel.value = prev;
-            }
-        }
-
-        function populateCompanyAccountsDropdowns() {
-            const payDestSel = document.getElementById('pay-dest-account');
-            if (payDestSel) {
-                payDestSel.innerHTML = window.appState.accounts.map(acc =>
-                    `<option value="${acc.bank}">${acc.bank} (${acc.currency})</option>`
-                ).join('');
-            }
-
-            const badgesBox = document.getElementById('company-accounts-badges');
-            if (badgesBox) {
-                badgesBox.innerHTML = window.appState.accounts.map(acc => `
-                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                        <div class="flex items-center justify-between">
-                            <span class="font-bold text-slate-800">${acc.bank}</span>
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${acc.currency === 'USD' ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'}">${acc.currency}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 mt-1 truncate" title="${acc.details}">${acc.details}</p>
-                    </div>
-                `).join('');
-            }
-        }
-
-        // =========================================================================
-        // 9. DASHBOARD
-        // =========================================================================
-        function renderDashboardView() {
-            const openDocs = window.appState.documents.filter(d => (Number(d.balance) || 0) > 0.009);
-            const totalUsd = openDocs.reduce((sum, d) => sum + (Number(d.balance) || 0), 0);
-            const overdueDocs = openDocs.filter(isDocOverdue);
-            const overdueUsd = overdueDocs.reduce((sum, d) => sum + (Number(d.balance) || 0), 0);
-            const collectedUsd = window.appState.payments.reduce((sum, p) => sum + (Number(p.amountUsd) || 0), 0);
-
-            const activeClientsCount = window.appState.clients.filter(c => getClientMetrics(c.id).totalBalance > 0.009).length;
-
-            document.getElementById('kpi-total-usd').textContent = formatUSD(totalUsd);
-            document.getElementById('kpi-total-bs').textContent = `Equiv. ${formatBs(totalUsd)}`;
-            document.getElementById('kpi-collected-usd').textContent = formatUSD(collectedUsd);
-            document.getElementById('kpi-payments-count').textContent = `${window.appState.payments.length} pagos aplicados`;
-            document.getElementById('kpi-overdue-usd').textContent = formatUSD(overdueUsd);
-            document.getElementById('kpi-overdue-count').textContent = `${overdueDocs.length} documentos vencidos`;
-            document.getElementById('kpi-active-clients').textContent = activeClientsCount;
-            document.getElementById('kpi-total-clients').textContent = `De ${window.appState.clients.length} clientes registrados`;
-
-            // Top Deudores
-            const rankedDebtors = window.appState.clients
-                .map(c => ({ ...c, metrics: getClientMetrics(c.id) }))
-                .filter(c => c.metrics.totalBalance > 0.009)
-                .sort((a, b) => b.metrics.totalBalance - a.metrics.totalBalance)
-                .slice(0, 10);
-
-            const tbody = document.getElementById('dashboard-top-debtors');
-            if (rankedDebtors.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No hay saldos pendientes registrados.</td></tr>`;
-            } else {
-                tbody.innerHTML = rankedDebtors.map(c => `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3 px-4">
-                            <span class="font-mono text-xs font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200 mr-1.5">${c.code}</span>
-                            <span class="font-semibold text-slate-900">${c.name}</span>
-                        </td>
-                        <td class="py-3 px-4 text-center">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${c.metrics.openDocsCount}</span>
-                        </td>
-                        <td class="py-3 px-4 text-right font-bold text-slate-900">${formatUSD(c.metrics.totalBalance)}</td>
-                        <td class="py-3 px-4 text-right">
-                            <button onclick="openClientDetailModal('${c.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-slate-700 transition">
-                                Ver Cuenta
-                            </button>
-                        </td>
-                    </tr>
-                `).join('');
-            }
-
-            // Últimos Pagos
-            const recentPayments = [...window.appState.payments]
-                .sort((a, b) => String(b.date).localeCompare(String(a.date)))
-                .slice(0, 8);
-
-            const recentBox = document.getElementById('dashboard-recent-payments');
-            if (recentPayments.length === 0) {
-                recentBox.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Sin pagos recientes registrados.</p>`;
-            } else {
-                recentBox.innerHTML = recentPayments.map(p => {
-                    const client = window.appState.clients.find(c => c.id === p.clientId);
-                    return `
-                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <p class="text-xs font-bold text-slate-900 truncate">${client ? client.name : 'Cliente'}</p>
-                                <p class="text-[11px] text-slate-500">${formatDateVE(p.date)} • Ref: ${p.reference || 'N/A'}</p>
-                            </div>
-                            <span class="text-xs font-extrabold text-emerald-600 shrink-0">+${formatUSD(p.amountUsd)}</span>
-                        </div>
-                    `;
-                }).join('');
-            }
-        }
-
-        // =========================================================================
-        // 10. GESTIÓN DE CLIENTES (ALTA, EDICIÓN, ESTADO DE CUENTA Y ELIMINACIÓN)
-        // =========================================================================
-        window.renderClientsView = function() {
-            const search = (document.getElementById('search-client-input')?.value || '').toLowerCase().trim();
-            const statusFilter = document.getElementById('filter-client-status')?.value || 'all';
-
-            const filtered = window.appState.clients
-                .map(c => ({ ...c, metrics: getClientMetrics(c.id) }))
-                .filter(c => {
-                    const matchesText = !search ||
-                        String(c.code).toLowerCase().includes(search) ||
-                        String(c.name).toLowerCase().includes(search) ||
-                        String(c.rif || '').toLowerCase().includes(search);
-
-                    if (!matchesText) return false;
-                    if (statusFilter === 'with_debt') return c.metrics.totalBalance > 0.009;
-                    if (statusFilter === 'overdue') return c.metrics.hasOverdue;
-                    if (statusFilter === 'solvente') return c.metrics.totalBalance <= 0.009;
-                    return true;
-                })
-                .sort((a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true }));
-
-            const grid = document.getElementById('clients-grid');
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">No se encontraron clientes con los criterios seleccionados.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filtered.map(c => {
-                const m = c.metrics;
-                const badgeClass = m.hasOverdue
-                    ? 'bg-rose-100 text-rose-700 border-rose-200'
-                    : (m.totalBalance > 0.009 ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-emerald-100 text-emerald-700 border-emerald-200');
-                const badgeLabel = m.hasOverdue ? 'Con Vencidos' : (m.totalBalance > 0.009 ? 'Saldo Pendiente' : 'Solvente');
-
-                return `
-                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between hover:border-amber-400/70 transition">
-                        <div>
-                            <div class="flex items-start justify-between gap-2">
-                                <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-lg bg-slate-900 text-amber-400">COD: ${c.code}</span>
-                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">${badgeLabel}</span>
-                            </div>
-                            <h3 class="font-bold text-slate-900 text-sm mt-2.5 leading-snug">${c.name}</h3>
-                            <p class="text-xs text-slate-500 mt-1">${c.rif || 'Sin RIF'} • ${c.zone || 'Cantaura'}</p>
-                            ${c.phone ? `<p class="text-xs text-emerald-700 mt-1"><i class="fa-brands fa-whatsapp mr-1"></i>${c.phone}</p>` : ''}
-                        </div>
-
-                        <div class="mt-4 pt-3 border-t border-slate-100">
-                            <div class="flex items-baseline justify-between">
-                                <span class="text-xs text-slate-500 font-medium">Saldo Pendiente (${m.openDocsCount} docs)</span>
-                                <span class="text-lg font-extrabold ${m.totalBalance > 0.009 ? 'text-rose-600' : 'text-emerald-600'}">${formatUSD(m.totalBalance)}</span>
-                            </div>
-                            <div class="text-right text-[11px] text-slate-400">${formatBs(m.totalBalance)}</div>
-
-                            <div class="grid grid-cols-4 gap-1.5 mt-3">
-                                <button onclick="openClientDetailModal('${c.id}')" class="col-span-2 py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                                    Estado Cuenta
-                                </button>
-                                <button onclick="openEditClientModal('${c.id}')" title="Editar Cliente" class="py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
-                                    <i class="fa-solid fa-pen"></i>
-                                </button>
-                                <button onclick="confirmDeleteClient('${c.id}')" title="Eliminar Cliente" class="py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition">
-                                    <i class="fa-solid fa-trash-can"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            openModal('modal-document');
         };
 
-        window.openNewClientModal = function() {
-            document.getElementById('modal-client-title').textContent = 'Registrar Nuevo Cliente';
-            document.getElementById('client-form-id').value = '';
-            document.getElementById('client-form-code').value = '';
-            document.getElementById('client-form-rif').value = '';
-            document.getElementById('client-form-name').value = '';
-            document.getElementById('client-form-phone').value = '';
-            document.getElementById('client-form-zone').value = 'Cantaura';
-            document.getElementById('client-form-address').value = '';
-            openModal('modal-client');
-        };
+        window.saveDocumentForm = async function(e) {
+            if (e) e.preventDefault();
 
-        window.openEditClientModal = function(clientId) {
-            const c = window.appState.clients.find(item => item.id === clientId);
-            if (!c) return;
-            document.getElementById('modal-client-title').textContent = `Editar Cliente [${c.code}]`;
-            document.getElementById('client-form-id').value = c.id;
-            document.getElementById('client-form-code').value = c.code || '';
-            document.getElementById('client-form-rif').value = c.rif || '';
-            document.getElementById('client-form-name').value = c.name || '';
-            document.getElementById('client-form-phone').value = c.phone || '';
-            document.getElementById('client-form-zone').value = c.zone || '';
-            document.getElementById('client-form-address').value = c.address || '';
-            openModal('modal-client');
-        };
+            try {
+                const editingDocId = document.getElementById('doc-form-id').value.trim();
+                const clientId = document.getElementById('doc-form-client').value.trim();
+                const type = document.getElementById('doc-form-type').value.trim() || 'NE';
+                const number = document.getElementById('doc-form-number').value.trim();
+                const issueDate = document.getElementById('doc-form-issue-date').value || new Date().toISOString().split('T')[0];
+                const dueDate = document.getElementById('doc-form-due-date').value || addDaysToIsoDate(issueDate, 15);
+                const currency = document.getElementById('doc-form-currency').value || 'USD';
+                const originalAmount = parseFlexibleNumber(document.getElementById('doc-form-amount').value);
+                const paidAmount = parseFlexibleNumber(document.getElementById('doc-form-paid').value);
+                const notes = document.getElementById('doc-form-notes').value.trim();
 
-        window.saveClientForm = async function(e) {
-            e.preventDefault();
-            const existingId = document.getElementById('client-form-id').value.trim();
-            const code = document.getElementById('client-form-code').value.trim();
-            const rif = document.getElementById('client-form-rif').value.trim();
-            const name = document.getElementById('client-form-name').value.trim().toUpperCase();
-            const phone = document.getElementById('client-form-phone').value.trim();
-            const zone = document.getElementById('client-form-zone').value.trim();
-            const address = document.getElementById('client-form-address').value.trim();
-
-            if (!code || !name) {
-                showToast('Completa el código y el nombre del cliente.', 'error');
-                return;
-            }
-
-            if (existingId) {
-                const idx = window.appState.clients.findIndex(c => c.id === existingId);
-                if (idx > -1) {
-                    window.appState.clients[idx] = {
-                        ...window.appState.clients[idx],
-                        code, rif, name, phone, zone, address
-                    };
-                    enqueueSyncOperation({ type: 'set', col: 'clients', docId: existingId, data: window.appState.clients[idx] });
+                if (!clientId) {
+                    showToast('Por favor selecciona un cliente para asignar el documento.', 'warning');
+                    document.getElementById('doc-form-client').focus();
+                    return;
                 }
-                showToast('Datos del cliente actualizados.', 'success');
-            } else {
-                const newId = `cli-${Date.now()}`;
-                const newClient = { id: newId, code, rif, name, phone, zone, address };
-                window.appState.clients.push(newClient);
-                enqueueSyncOperation({ type: 'set', col: 'clients', docId: newId, data: newClient });
-                showToast(`Cliente [${code}] ${name} agregado.`, 'success');
-            }
+                if (!number) {
+                    showToast('Ingresa el número de factura o nota de entrega.', 'warning');
+                    document.getElementById('doc-form-number').focus();
+                    return;
+                }
+                if (originalAmount <= 0) {
+                    showToast('El monto total del documento debe ser mayor a $0,00.', 'warning');
+                    document.getElementById('doc-form-amount').focus();
+                    return;
+                }
+                if (paidAmount < 0 || paidAmount > originalAmount + 0.009) {
+                    showToast('El monto abonado no puede superar el monto original.', 'warning');
+                    document.getElementById('doc-form-paid').focus();
+                    return;
+                }
 
-            await persistStateLocally();
-            syncOutboxNow(false);
-            closeModal('modal-client');
-            renderAllViews();
+                // Validar duplicados excluyendo el propio documento si estamos editando
+                const duplicate = window.appState.documents.find(d =>
+                    d.id !== editingDocId &&
+                    d.clientId === clientId &&
+                    String(d.type).toUpperCase() === type.toUpperCase() &&
+                    String(d.number).trim().toLowerCase() === number.toLowerCase()
+                );
+                if (duplicate) {
+                    showToast(`Ya existe el documento ${type} ${number} para este cliente.`, 'warning');
+                    return;
+                }
+
+                const balance = Math.max(0, Math.round((originalAmount - paidAmount) * 100) / 100);
+
+                if (editingDocId) {
+                    const idx = window.appState.documents.findIndex(d => d.id === editingDocId);
+                    if (idx > -1) {
+                        window.appState.documents[idx] = {
+                            ...window.appState.documents[idx],
+                            clientId,
+                            type,
+                            number,
+                            issueDate,
+                            dueDate,
+                            currency,
+                            originalAmount: Math.round(originalAmount * 100) / 100,
+                            paidAmount: Math.round(paidAmount * 100) / 100,
+                            balance,
+                            notes: notes || window.appState.documents[idx].notes
+                        };
+                        enqueueSyncOperation({ type: 'set', col: 'documents', docId: editingDocId, data: window.appState.documents[idx] });
+                        showToast(`Documento ${type} ${number} actualizado (Saldo: ${formatUSD(balance)}).`, 'success');
+                    }
+                } else {
+                    const newDocId = `doc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+                    const newDoc = {
+                        id: newDocId,
+                        clientId,
+                        type,
+                        number,
+                        issueDate,
+                        dueDate,
+                        currency,
+                        originalAmount: Math.round(originalAmount * 100) / 100,
+                        paidAmount: Math.round(paidAmount * 100) / 100,
+                        balance,
+                        notes: notes || 'Documento cargado manualmente'
+                    };
+
+                    window.appState.documents.unshift(newDoc);
+                    enqueueSyncOperation({ type: 'set', col: 'documents', docId: newDocId, data: newDoc });
+
+                    if (paidAmount > 0) {
+                        const initPayId = `pay-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+                        const initPayment = {
+                            id: initPayId,
+                            clientId,
+                            docId: newDocId,
+                            date: issueDate,
+                            currency: 'USD',
+                            originalAmount: Math.round(paidAmount * 100) / 100,
+                            exchangeRate: window.appState.bcvRate,
+                            amountUsd: Math.round(paidAmount * 100) / 100,
+                            senderBank: 'Abono Inicial',
+                            destAccount: window.appState.accounts[0]?.bank || 'Caja Principal',
+                            reference: `INI-${number}`,
+                            notes: `Abono inicial al cargar ${type} ${number}`
+                        };
+                        window.appState.payments.unshift(initPayment);
+                        enqueueSyncOperation({ type: 'set', col: 'payments', docId: initPayId, data: initPayment });
+                    }
+                    showToast(`Documento ${type} ${number} cargado (${formatUSD(balance)} pendiente).`, 'success');
+                }
+
+                await persistStateLocally();
+                syncOutboxNow(false);
+
+                closeModal('modal-document');
+                renderAllViews();
+            } catch (err) {
+                console.error("Error guardando documento:", err);
+                showToast('Ocurrió un error al procesar el documento. Verifica los datos.', 'error');
+            }
         };
 
-        window.confirmDeleteClient = function(clientId) {
-            const client = window.appState.clients.find(c => c.id === clientId);
-            if (!client) return;
-            const metrics = getClientMetrics(clientId);
+        window.confirmDeleteDocument = function(docId) {
+            const docItem = window.appState.documents.find(d => d.id === docId);
+            if (!docItem) return;
+            const client = window.appState.clients.find(c => c.id === docItem.clientId);
+            const linkedPayments = window.appState.payments.filter(p => p.docId === docId);
 
-            document.getElementById('confirm-delete-title').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Eliminar Cliente [${client.code}]</span>`;
-            document.getElementById('confirm-delete-message').textContent = `¿Estás seguro de eliminar a "${client.name}" del directorio?`;
+            document.getElementById('confirm-delete-title').innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Eliminar ${docItem.type} ${docItem.number}</span>`;
+            document.getElementById('confirm-delete-message').textContent = `¿Estás seguro de eliminar el documento ${docItem.type} ${docItem.number} de ${client ? client.name : 'este cliente'}?`;
 
             const warnBox = document.getElementById('confirm-delete-warning-box');
-            if (metrics.totalBalance > 0.009) {
+            if (linkedPayments.length > 0 || (Number(docItem.balance) || 0) > 0.009) {
                 warnBox.classList.remove('hidden');
-                warnBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> ADVERTENCIA: Este cliente mantiene un saldo pendiente por cobrar de <strong>${formatUSD(metrics.totalBalance)}</strong> en ${metrics.openDocsCount} documento(s). Al eliminarlo se borrarán también sus documentos asociados.`;
+                warnBox.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Saldo del documento: <strong>${formatUSD(docItem.balance)}</strong>. Tiene <strong>${linkedPayments.length} pago(s)</strong> vinculado(s) que serán desvinculados del documento al eliminarlo.`;
             } else {
                 warnBox.classList.add('hidden');
             }
 
-            const btnExec = document.getElementById('btn-execute-delete');
-            btnExec.onclick = async () => {
-                // Eliminar documentos vinculados
-                const docsToRemove = window.appState.documents.filter(d => d.clientId === clientId);
-                docsToRemove.forEach(d => enqueueSyncOperation({ type: 'delete', col: 'documents', docId: d.id }));
-                window.appState.documents = window.appState.documents.filter(d => d.clientId !== clientId);
+            document.getElementById('btn-execute-delete').onclick = async () => {
+                // Desvincular pagos que apuntaban a este documento
+                window.appState.payments.forEach(p => {
+                    if (p.docId === docId) {
+                        p.docId = '';
+                        enqueueSyncOperation({ type: 'set', col: 'payments', docId: p.id, data: p });
+                    }
+                });
 
-                // Eliminar cliente
-                window.appState.clients = window.appState.clients.filter(c => c.id !== clientId);
-                enqueueSyncOperation({ type: 'delete', col: 'clients', docId: clientId });
+                window.appState.documents = window.appState.documents.filter(d => d.id !== docId);
+                enqueueSyncOperation({ type: 'delete', col: 'documents', docId });
 
                 await persistStateLocally();
                 syncOutboxNow(false);
                 closeModal('modal-confirm-delete');
                 renderAllViews();
-                showToast('Cliente eliminado correctamente.', 'info');
+                showToast(`Documento ${docItem.type} ${docItem.number} eliminado.`, 'info');
             };
 
             openModal('modal-confirm-delete');
@@ -2318,12 +2264,20 @@
                         <td class="py-3 px-4 text-right text-emerald-600 font-medium">${formatUSD(d.paidAmount)}</td>
                         <td class="py-3 px-4 text-right font-extrabold ${isPaid ? 'text-emerald-600' : 'text-rose-600'}">${formatUSD(d.balance)}</td>
                         <td class="py-3 px-4 text-center">${statusBadge}</td>
-                        <td class="py-3 px-4 text-right">
-                            ${!isPaid ? `
-                                <button onclick="quickPayDocument('${d.clientId}', '${d.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition">
-                                    Abonar
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                ${!isPaid ? `
+                                    <button onclick="quickPayDocument('${d.clientId}', '${d.id}')" title="Registrar Abono" class="px-2 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition">
+                                        Abonar
+                                    </button>
+                                ` : ''}
+                                <button onclick="openEditDocumentModal('${d.id}')" title="Editar Documento" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                    <i class="fa-solid fa-pen text-xs"></i>
                                 </button>
-                            ` : `<span class="text-xs text-slate-400"><i class="fa-solid fa-check"></i></span>`}
+                                <button onclick="confirmDeleteDocument('${d.id}')" title="Eliminar Documento" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -2826,55 +2780,125 @@
             openModal('modal-confirm-delete');
         };
 
-        window.renderPaymentsHistory = function() {
-            const search = (document.getElementById('search-payment-input')?.value || '').toLowerCase().trim();
-            const filtered = window.appState.payments
-                .filter(p => {
-                    const client = window.appState.clients.find(c => c.id === p.clientId);
-                    const clientText = client ? `${client.code} ${client.name}`.toLowerCase() : '';
-                    return !search ||
-                        String(p.reference || '').toLowerCase().includes(search) ||
-                        clientText.includes(search);
-                })
-                .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+        window.openEditPaymentModal = function(paymentId) {
+            const pay = window.appState.payments.find(p => p.id === paymentId);
+            if (!pay) return;
 
-            const tbody = document.getElementById('payments-table-body');
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400">No hay pagos registrados.</td></tr>`;
+            const sortedClients = [...window.appState.clients].sort((a, b) =>
+                String(a.code).localeCompare(String(b.code), undefined, { numeric: true })
+            );
+            const clientSel = document.getElementById('edit-pay-client');
+            clientSel.innerHTML = sortedClients.map(c => `<option value="${c.id}">[${c.code}] ${c.name}</option>`).join('');
+            clientSel.value = pay.clientId;
+
+            populateEditPaymentDocs(pay.docId);
+
+            const destSel = document.getElementById('edit-pay-dest-account');
+            destSel.innerHTML = window.appState.accounts.map(acc => `<option value="${acc.bank}">${acc.bank}</option>`).join('');
+            if (!window.appState.accounts.some(a => a.bank === pay.destAccount) && pay.destAccount) {
+                destSel.innerHTML += `<option value="${pay.destAccount}">${pay.destAccount}</option>`;
+            }
+            destSel.value = pay.destAccount || '';
+
+            document.getElementById('edit-pay-id').value = pay.id;
+            document.getElementById('edit-pay-currency').value = pay.currency || 'USD';
+            document.getElementById('edit-pay-amount').value = formatNumber(pay.originalAmount);
+            document.getElementById('edit-pay-rate').value = formatNumber(pay.exchangeRate || window.appState.bcvRate);
+            document.getElementById('edit-pay-sender-bank').value = pay.senderBank || '';
+            document.getElementById('edit-pay-reference').value = pay.reference || '';
+            document.getElementById('edit-pay-date').value = pay.date || '';
+            document.getElementById('edit-pay-notes').value = pay.notes || '';
+            recalcEditPaymentUsd();
+
+            openModal('modal-edit-payment');
+        };
+
+        window.populateEditPaymentDocs = function(preselectDocId = '') {
+            const clientId = document.getElementById('edit-pay-client').value;
+            const docSel = document.getElementById('edit-pay-doc');
+            const clientDocs = window.appState.documents.filter(d => d.clientId === clientId);
+            docSel.innerHTML = `<option value="">Abono general a cuenta</option>` +
+                clientDocs.map(d => `<option value="${d.id}">${d.type} ${d.number} (Orig: ${formatUSD(d.originalAmount)})</option>`).join('');
+            if (preselectDocId) docSel.value = preselectDocId;
+        };
+
+        window.recalcEditPaymentUsd = function() {
+            const curr = document.getElementById('edit-pay-currency').value;
+            const orig = parseFlexibleNumber(document.getElementById('edit-pay-amount').value);
+            const rate = parseFlexibleNumber(document.getElementById('edit-pay-rate').value) || window.appState.bcvRate || 52;
+            const usd = curr === 'VES' ? (rate > 0 ? orig / rate : 0) : orig;
+            document.getElementById('edit-pay-usd-preview').textContent = formatUSD(usd);
+        };
+
+        window.saveEditedPayment = async function(e) {
+            e.preventDefault();
+            const paymentId = document.getElementById('edit-pay-id').value;
+            const idx = window.appState.payments.findIndex(p => p.id === paymentId);
+            if (idx === -1) return;
+
+            const oldPay = { ...window.appState.payments[idx] };
+            const newClientId = document.getElementById('edit-pay-client').value;
+            const newDocId = document.getElementById('edit-pay-doc').value;
+            const currency = document.getElementById('edit-pay-currency').value;
+            const origAmount = parseFlexibleNumber(document.getElementById('edit-pay-amount').value);
+            const rate = parseFlexibleNumber(document.getElementById('edit-pay-rate').value) || window.appState.bcvRate;
+            const senderBank = document.getElementById('edit-pay-sender-bank').value.trim();
+            const destAccount = document.getElementById('edit-pay-dest-account').value;
+            const reference = document.getElementById('edit-pay-reference').value.trim();
+            const date = document.getElementById('edit-pay-date').value;
+            const notes = document.getElementById('edit-pay-notes').value.trim();
+
+            if (origAmount <= 0 || !reference) {
+                showToast('Verifica el monto y la referencia del pago.', 'warning');
                 return;
             }
 
-            tbody.innerHTML = filtered.map(p => {
-                const client = window.appState.clients.find(c => c.id === p.clientId);
-                const docItem = window.appState.documents.find(d => d.id === p.docId);
-                const origDisplay = p.currency === 'VES'
-                    ? `Bs. ${formatNumber(p.originalAmount)}`
-                    : formatUSD(p.originalAmount);
+            const newAmountUsd = currency === 'VES'
+                ? Math.round((origAmount / rate) * 100) / 100
+                : Math.round(origAmount * 100) / 100;
 
-                return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3 px-4 text-xs">
-                            <div class="font-bold text-slate-900">${formatDateVE(p.date)}</div>
-                            <div class="font-mono text-slate-500">Ref: ${p.reference}</div>
-                        </td>
-                        <td class="py-3 px-4 text-xs">
-                            <div class="font-semibold text-slate-900">${client ? `[${client.code}] ${client.name}` : 'Cliente'}</div>
-                            <div class="text-slate-400">${docItem ? `${docItem.type} ${docItem.number}` : 'Abono a cuenta'}</div>
-                        </td>
-                        <td class="py-3 px-4 text-xs">
-                            <div class="font-medium text-slate-700">${p.senderBank || '-'}</div>
-                            <div class="text-[11px] text-slate-400">${p.destAccount || '-'}</div>
-                        </td>
-                        <td class="py-3 px-4 text-right text-xs text-slate-600">${origDisplay}</td>
-                        <td class="py-3 px-4 text-right font-extrabold text-emerald-600 text-xs">+${formatUSD(p.amountUsd)}</td>
-                        <td class="py-3 px-4 text-center">
-                            <button onclick="confirmDeletePayment('${p.id}')" title="Anular Pago" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
-                                <i class="fa-solid fa-trash-can text-xs"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
+            // 1. Revertir impacto del pago anterior en el documento viejo
+            if (oldPay.docId) {
+                const oldDoc = window.appState.documents.find(d => d.id === oldPay.docId);
+                if (oldDoc) {
+                    oldDoc.paidAmount = Math.max(0, Math.round(((Number(oldDoc.paidAmount) || 0) - oldPay.amountUsd) * 100) / 100);
+                    oldDoc.balance = Math.min(Number(oldDoc.originalAmount) || 999999, Math.round(((Number(oldDoc.balance) || 0) + oldPay.amountUsd) * 100) / 100);
+                    enqueueSyncOperation({ type: 'set', col: 'documents', docId: oldDoc.id, data: oldDoc });
+                }
+            }
+
+            // 2. Aplicar nuevo monto en el documento nuevo
+            if (newDocId) {
+                const newDoc = window.appState.documents.find(d => d.id === newDocId);
+                if (newDoc) {
+                    newDoc.paidAmount = Math.min(Number(newDoc.originalAmount) || 999999, Math.round(((Number(newDoc.paidAmount) || 0) + newAmountUsd) * 100) / 100);
+                    newDoc.balance = Math.max(0, Math.round(((Number(newDoc.originalAmount) || 0) - newDoc.paidAmount) * 100) / 100);
+                    enqueueSyncOperation({ type: 'set', col: 'documents', docId: newDoc.id, data: newDoc });
+                }
+            }
+
+            // 3. Guardar registro de pago actualizado
+            window.appState.payments[idx] = {
+                ...oldPay,
+                clientId: newClientId,
+                docId: newDocId,
+                currency,
+                originalAmount: Math.round(origAmount * 100) / 100,
+                exchangeRate: rate,
+                amountUsd: newAmountUsd,
+                senderBank,
+                destAccount,
+                reference,
+                date,
+                notes
+            };
+            enqueueSyncOperation({ type: 'set', col: 'payments', docId: paymentId, data: window.appState.payments[idx] });
+
+            await persistStateLocally();
+            syncOutboxNow(false);
+            closeModal('modal-edit-payment');
+            renderAllViews();
+            showToast('Pago actualizado y saldos recalculados.', 'success');
         };
 
         // Escáner IA con Gemini Vision
@@ -3216,29 +3240,34 @@
                             ${pays.map(p => {
                                 const c = window.appState.clients.find(item => item.id === p.clientId);
                                 return `
-                                    <tr>
-                                        <td class="py-2 px-2">${formatDateVE(p.date)}</td>
-                                        <td class="py-2 px-2 font-semibold">${c ? `[${c.code}] ${c.name}` : 'Cliente'}</td>
-                                        <td class="py-2 px-2 font-mono">${p.reference}</td>
-                                        <td class="py-2 px-2">${p.senderBank} → ${p.destAccount}</td>
-                                        <td class="py-2 px-2 text-right font-bold text-emerald-700">${formatUSD(p.amountUsd)}</td>
-                                    </tr>
-                                `;
-                            }).join('')}
-                        </tbody>
-                        <tfoot>
-                            <tr class="bg-slate-900 text-white font-bold">
-                                <td colspan="4" class="py-2.5 px-2 text-right uppercase">Total Cobrado:</td>
-                                <td class="py-2.5 px-2 text-right text-emerald-400">${formatUSD(totalPays)}</td>
-                            </tr>
-                        </tfoot>
-                    </table>
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-bold text-slate-900">${formatDateVE(p.date)}</div>
+                            <div class="font-mono text-slate-500">Ref: ${p.reference}</div>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-semibold text-slate-900">${client ? `[${client.code}] ${client.name}` : 'Cliente'}</div>
+                            <div class="text-slate-400">${docItem ? `${docItem.type} ${docItem.number}` : 'Abono a cuenta'}</div>
+                        </td>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-medium text-slate-700">${p.senderBank || '-'}</div>
+                            <div class="text-[11px] text-slate-400">${p.destAccount || '-'}</div>
+                        </td>
+                        <td class="py-3 px-4 text-right text-xs text-slate-600">${origDisplay}</td>
+                        <td class="py-3 px-4 text-right font-extrabold text-emerald-600 text-xs">+${formatUSD(p.amountUsd)}</td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">
+                            <div class="inline-flex items-center gap-1">
+                                <button onclick="openEditPaymentModal('${p.id}')" title="Editar Pago" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="confirmDeletePayment('${p.id}')" title="Anular Pago" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
                 `;
-            }
-
-            target.innerHTML = html;
-            printArea.innerHTML = `<div class="p-8">${html}</div>`;
-            wrapper.classList.remove('hidden');
+            }).join('');
         };
 
         window.generateClientStatementReport = function() {
