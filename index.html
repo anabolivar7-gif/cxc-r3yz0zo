@@ -1134,6 +1134,45 @@
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
+        // 0. ESTADO GLOBAL DE LA APLICACIÓN Y CONFIGURACIÓN CORPORATIVA
+        // =========================================================================
+        let appId = 'rey-zozo-cxc-app';
+        let auth = null;
+        let db = null;
+        let listenersAttached = false;
+
+        window.appState = {
+            bcvRate: 52.00,
+            clients: [],
+            documents: [],
+            payments: [],
+            accounts: [
+                {
+                    id: "acc-banesco-bs",
+                    bank: "Banesco Pago Móvil / Transf.",
+                    currency: "VES",
+                    details: "RIF J-50321317-5 • Tel. 0414-0000000 • Distribuidor El Rey Zozo C.A."
+                },
+                {
+                    id: "acc-mercantil-bs",
+                    bank: "Banco Mercantil",
+                    currency: "VES",
+                    details: "Cuenta Corriente • RIF J-50321317-5 • Distribuidor El Rey Zozo C.A."
+                },
+                {
+                    id: "acc-zelle-usd",
+                    bank: "Zelle / Efectivo USD",
+                    currency: "USD",
+                    details: "Distribuidor El Rey Zozo C.A. (RIF J-50321317-5) • Anaco / Cantaura"
+                }
+            ],
+            userId: null,
+            firebaseReady: false,
+            isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
+            isSyncing: false
+        };
+
+        // =========================================================================
         // 1. PERSISTENCIA LOCAL OFFLINE-FIRST (localStorage + IndexedDB + Outbox)
         // =========================================================================
         const LOCAL_STORAGE_KEY = 'rey_zozo_cxc_saba_ana_0312_v4';
@@ -1984,7 +2023,6 @@
             }
 
             document.getElementById('btn-execute-delete').onclick = async () => {
-                // Desvincular pagos que apuntaban a este documento
                 window.appState.payments.forEach(p => {
                     if (p.docId === docId) {
                         p.docId = '';
@@ -2005,276 +2043,390 @@
             openModal('modal-confirm-delete');
         };
 
-        window.openClientDetailModal = function(clientId) {
+        // =========================================================================
+        // 11B. CRUD COMPLETO DE CLIENTES (CREAR, EDITAR Y ELIMINAR)
+        // =========================================================================
+        window.openNewClientModal = function() {
+            document.getElementById('modal-client-title').textContent = 'Registrar Nuevo Cliente';
+            document.getElementById('client-form-id').value = '';
+            document.getElementById('client-form-code').value = '';
+            document.getElementById('client-form-rif').value = '';
+            document.getElementById('client-form-name').value = '';
+            document.getElementById('client-form-phone').value = '';
+            document.getElementById('client-form-zone').value = 'SABA ANA';
+            document.getElementById('client-form-address').value = 'Cantaura / Anaco, Edo. Anzoátegui';
+            openModal('modal-client');
+            setTimeout(() => document.getElementById('client-form-code')?.focus(), 80);
+        };
+
+        window.openEditClientModal = function(clientId) {
             const client = window.appState.clients.find(c => c.id === clientId);
             if (!client) return;
-            const metrics = getClientMetrics(clientId);
-            const docs = window.appState.documents
-                .filter(d => d.clientId === clientId)
-                .sort((a, b) => String(b.issueDate).localeCompare(String(a.issueDate)));
 
-            document.getElementById('detail-client-name').textContent = `[${client.code}] ${client.name}`;
-            document.getElementById('detail-client-meta').textContent = `${client.rif || 'Sin RIF'} • Zona: ${client.zone || 'Cantaura'} • Tel: ${client.phone || 'No registrado'}`;
-
-            const body = document.getElementById('detail-client-body');
-            body.innerHTML = `
-                <div class="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
-                    <div>
-                        <span class="text-[11px] text-slate-500 block">Saldo Total USD</span>
-                        <span class="text-lg font-extrabold text-rose-600">${formatUSD(metrics.totalBalance)}</span>
-                    </div>
-                    <div>
-                        <span class="text-[11px] text-slate-500 block">Equivalente Bs.</span>
-                        <span class="text-sm font-bold text-slate-800">${formatBs(metrics.totalBalance)}</span>
-                    </div>
-                    <div>
-                        <span class="text-[11px] text-slate-500 block">Documentos Abiertos</span>
-                        <span class="text-lg font-extrabold text-slate-900">${metrics.openDocsCount}</span>
-                    </div>
-                </div>
-
-                <div class="border border-slate-200 rounded-xl overflow-hidden">
-                    <table class="w-full text-left border-collapse text-xs">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-500 border-b border-slate-200">
-                                <th class="py-2.5 px-3 font-semibold">Documento</th>
-                                <th class="py-2.5 px-3 font-semibold">Emisión / Vence</th>
-                                <th class="py-2.5 px-3 font-semibold text-right">Original</th>
-                                <th class="py-2.5 px-3 font-semibold text-right">Abonado</th>
-                                <th class="py-2.5 px-3 font-semibold text-right">Saldo</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${docs.length === 0 ? `<tr><td colspan="5" class="py-6 text-center text-slate-400">Sin documentos registrados.</td></tr>` : docs.map(d => `
-                                <tr>
-                                    <td class="py-2.5 px-3 font-mono font-bold text-slate-800">${d.type} ${d.number}</td>
-                                    <td class="py-2.5 px-3 text-slate-600">${formatDateVE(d.issueDate)} <span class="text-slate-400">→</span> ${formatDateVE(d.dueDate)}</td>
-                                    <td class="py-2.5 px-3 text-right text-slate-600">${formatUSD(d.originalAmount)}</td>
-                                    <td class="py-2.5 px-3 text-right text-emerald-600 font-medium">${formatUSD(d.paidAmount)}</td>
-                                    <td class="py-2.5 px-3 text-right font-extrabold ${d.balance > 0.009 ? 'text-rose-600' : 'text-emerald-600'}">${formatUSD(d.balance)}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-
-            document.getElementById('detail-btn-whatsapp').onclick = () => {
-                closeModal('modal-client-detail');
-                switchTab('cobranzas');
-                const sel = document.getElementById('wa-client-select');
-                if (sel) sel.value = clientId;
-                generateWhatsAppPreview();
-            };
-
-            document.getElementById('detail-btn-add-doc').onclick = () => {
-                closeModal('modal-client-detail');
-                openNewDocModal(clientId);
-            };
-
-            openModal('modal-client-detail');
+            document.getElementById('modal-client-title').textContent = `Modificar Cliente [${client.code}]`;
+            document.getElementById('client-form-id').value = client.id;
+            document.getElementById('client-form-code').value = client.code || '';
+            document.getElementById('client-form-rif').value = client.rif || '';
+            document.getElementById('client-form-name').value = client.name || '';
+            document.getElementById('client-form-phone').value = client.phone || '';
+            document.getElementById('client-form-zone').value = client.zone || '';
+            document.getElementById('client-form-address').value = client.address || '';
+            openModal('modal-client');
         };
 
-        // =========================================================================
-        // 11. CARGA CORREGIDA DE FACTURAS Y NOTAS NUEVAS (openNewDocModal / saveNewDocument)
-        // =========================================================================
-        window.openNewDocModal = function(preselectedClientId = '') {
-            populateAllClientDropdowns();
-            const form = document.getElementById('new-document-form');
-            if (form) form.reset();
-
-            const todayStr = new Date().toISOString().split('T')[0];
-            document.getElementById('doc-form-type').value = 'NE';
-            document.getElementById('doc-form-number').value = '';
-            document.getElementById('doc-form-issue-date').value = todayStr;
-            document.getElementById('doc-form-credit-days').value = '15';
-            document.getElementById('doc-form-amount').value = '';
-            document.getElementById('doc-form-paid').value = '0,00';
-            document.getElementById('doc-form-notes').value = '';
-
-            if (preselectedClientId) {
-                document.getElementById('doc-form-client').value = preselectedClientId;
-            }
-
-            openModal('modal-document');
-            setTimeout(() => {
-                const targetFocus = preselectedClientId
-                    ? document.getElementById('doc-form-number')
-                    : document.getElementById('doc-form-client');
-                if (targetFocus) targetFocus.focus();
-            }, 80);
-        };
-
-        window.saveNewDocument = async function(e) {
+        window.saveClientForm = async function(e) {
             if (e) e.preventDefault();
+            const editingId = document.getElementById('client-form-id').value.trim();
+            const code = document.getElementById('client-form-code').value.trim();
+            const rif = document.getElementById('client-form-rif').value.trim();
+            const name = document.getElementById('client-form-name').value.trim().toUpperCase();
+            const phone = document.getElementById('client-form-phone').value.trim();
+            const zone = document.getElementById('client-form-zone').value.trim();
+            const address = document.getElementById('client-form-address').value.trim();
 
-            try {
-                const clientId = document.getElementById('doc-form-client').value.trim();
-                const type = document.getElementById('doc-form-type').value.trim() || 'NE';
-                const number = document.getElementById('doc-form-number').value.trim();
-                const issueDate = document.getElementById('doc-form-issue-date').value || new Date().toISOString().split('T')[0];
-                const creditDays = parseInt(document.getElementById('doc-form-credit-days').value, 10) || 0;
-                const originalAmount = parseFlexibleNumber(document.getElementById('doc-form-amount').value);
-                const initialPaid = parseFlexibleNumber(document.getElementById('doc-form-paid').value);
-                const notes = document.getElementById('doc-form-notes').value.trim();
-
-                if (!clientId) {
-                    showToast('Por favor selecciona un cliente para asignar el documento.', 'warning');
-                    document.getElementById('doc-form-client').focus();
-                    return;
-                }
-                if (!number) {
-                    showToast('Ingresa el número de factura o nota de entrega.', 'warning');
-                    document.getElementById('doc-form-number').focus();
-                    return;
-                }
-                if (originalAmount <= 0) {
-                    showToast('El monto total del documento debe ser mayor a $0,00.', 'warning');
-                    document.getElementById('doc-form-amount').focus();
-                    return;
-                }
-                if (initialPaid < 0 || initialPaid > originalAmount) {
-                    showToast('El abono inicial no puede ser mayor al monto total.', 'warning');
-                    document.getElementById('doc-form-paid').focus();
-                    return;
-                }
-
-                // Verificar si el cliente ya tiene un documento con exactamente el mismo tipo y número
-                const duplicate = window.appState.documents.find(d =>
-                    d.clientId === clientId &&
-                    String(d.type).toUpperCase() === type.toUpperCase() &&
-                    String(d.number).trim().toLowerCase() === number.toLowerCase()
-                );
-                if (duplicate) {
-                    showToast(`Ya existe el documento ${type} ${number} para este cliente.`, 'warning');
-                    return;
-                }
-
-                const dueDate = addDaysToIsoDate(issueDate, creditDays);
-                const balance = Math.max(0, Math.round((originalAmount - initialPaid) * 100) / 100);
-                const newDocId = `doc-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-
-                const newDoc = {
-                    id: newDocId,
-                    clientId,
-                    type,
-                    number,
-                    issueDate,
-                    dueDate,
-                    originalAmount: Math.round(originalAmount * 100) / 100,
-                    paidAmount: Math.round(initialPaid * 100) / 100,
-                    balance,
-                    notes: notes || 'Documento cargado manualmente'
-                };
-
-                window.appState.documents.unshift(newDoc);
-                enqueueSyncOperation({ type: 'set', col: 'documents', docId: newDocId, data: newDoc });
-
-                // Si se indicó un abono inicial al crear el documento, registrar también en historial de pagos
-                if (initialPaid > 0) {
-                    const initPayId = `pay-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-                    const initPayment = {
-                        id: initPayId,
-                        clientId,
-                        docId: newDocId,
-                        date: issueDate,
-                        currency: 'USD',
-                        originalAmount: Math.round(initialPaid * 100) / 100,
-                        exchangeRate: window.appState.bcvRate,
-                        amountUsd: Math.round(initialPaid * 100) / 100,
-                        senderBank: 'Abono Inicial',
-                        destAccount: window.appState.accounts[0]?.bank || 'Caja Principal',
-                        reference: `INI-${number}`,
-                        notes: `Abono inicial al cargar ${type} ${number}`
-                    };
-                    window.appState.payments.unshift(initPayment);
-                    enqueueSyncOperation({ type: 'set', col: 'payments', docId: initPayId, data: initPayment });
-                }
-
-                await persistStateLocally();
-                syncOutboxNow(false);
-
-                closeModal('modal-document');
-                renderAllViews();
-                showToast(`Documento ${type} ${number} cargado (${formatUSD(balance)} pendiente).`, 'success');
-            } catch (err) {
-                console.error("Error guardando documento:", err);
-                showToast('Ocurrió un error al procesar el documento. Verifica los datos.', 'error');
-            }
-        };
-
-        window.renderDocumentsView = function() {
-            const search = (document.getElementById('search-doc-input')?.value || '').toLowerCase().trim();
-            const typeFilter = document.getElementById('filter-doc-type')?.value || 'all';
-            const statusFilter = document.getElementById('filter-doc-status')?.value || 'open';
-
-            const filtered = window.appState.documents
-                .filter(d => {
-                    const client = window.appState.clients.find(c => c.id === d.clientId);
-                    const clientName = client ? `${client.code} ${client.name}`.toLowerCase() : '';
-                    const matchesText = !search ||
-                        String(d.number).toLowerCase().includes(search) ||
-                        clientName.includes(search);
-
-                    if (!matchesText) return false;
-                    if (typeFilter !== 'all' && d.type !== typeFilter) return false;
-
-                    const isPaid = (Number(d.balance) || 0) <= 0.009;
-                    const overdue = isDocOverdue(d);
-                    if (statusFilter === 'open') return !isPaid;
-                    if (statusFilter === 'overdue') return overdue;
-                    if (statusFilter === 'paid') return isPaid;
-                    return true;
-                })
-                .sort((a, b) => String(b.issueDate).localeCompare(String(a.issueDate)));
-
-            const tbody = document.getElementById('documents-table-body');
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-400">No hay documentos que coincidan con el filtro actual.</td></tr>`;
+            if (!code || !name) {
+                showToast('El código y la razón social / nombre del cliente son obligatorios.', 'warning');
                 return;
             }
 
-            tbody.innerHTML = filtered.map(d => {
-                const client = window.appState.clients.find(c => c.id === d.clientId);
-                const isPaid = (Number(d.balance) || 0) <= 0.009;
-                const overdue = isDocOverdue(d);
+            const duplicateCode = window.appState.clients.find(c =>
+                c.id !== editingId && String(c.code).trim().toLowerCase() === code.toLowerCase()
+            );
+            if (duplicateCode) {
+                showToast(`Ya existe otro cliente registrado con el código ${code}.`, 'warning');
+                return;
+            }
 
-                let statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Pendiente</span>`;
-                if (isPaid) {
-                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">Pagado</span>`;
-                } else if (overdue) {
-                    statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Vencido</span>`;
+            if (editingId) {
+                const idx = window.appState.clients.findIndex(c => c.id === editingId);
+                if (idx > -1) {
+                    window.appState.clients[idx] = {
+                        ...window.appState.clients[idx],
+                        code,
+                        rif,
+                        name,
+                        phone,
+                        zone,
+                        address
+                    };
+                    enqueueSyncOperation({ type: 'set', col: 'clients', docId: editingId, data: window.appState.clients[idx] });
+                    showToast(`Cliente [${code}] ${name} actualizado.`, 'success');
                 }
+            } else {
+                const newId = `cli-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+                const newClient = { id: newId, code, rif, name, phone, zone, address };
+                window.appState.clients.push(newClient);
+                enqueueSyncOperation({ type: 'set', col: 'clients', docId: newId, data: newClient });
+                showToast(`Cliente [${code}] ${name} registrado.`, 'success');
+            }
+
+            await persistStateLocally();
+            syncOutboxNow(false);
+            closeModal('modal-client');
+            renderAllViews();
+        };
+
+        window.confirmDeleteClient = function(clientId) {
+            const client = window.appState.clients.find(c => c.id === clientId);
+            if (!client) return;
+            const metrics = getClientMetrics(clientId);
+            const clientDocsCount = window.appState.documents.filter(d => d.clientId === clientId).length;
+            const clientPaysCount = window.appState.payments.filter(p => p.clientId === clientId).length;
+
+            document.getElementById('confirm-delete-title').innerHTML = `<i class="fa-solid fa-user-slash"></i><span>Eliminar Cliente [${client.code}]</span>`;
+            document.getElementById('confirm-delete-message').textContent = `¿Deseas eliminar definitivamente a ${client.name}?`;
+
+            const warnBox = document.getElementById('confirm-delete-warning-box');
+            if (metrics.totalBalance > 0.009 || clientDocsCount > 0 || clientPaysCount > 0) {
+                warnBox.classList.remove('hidden');
+                warnBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation mr-1"></i> Saldo pendiente actual: <strong>${formatUSD(metrics.totalBalance)}</strong>. Al eliminar este cliente también se borrarán <strong>${clientDocsCount} documento(s)</strong> y <strong>${clientPaysCount} pago(s)</strong> asociados.`;
+            } else {
+                warnBox.classList.add('hidden');
+            }
+
+            document.getElementById('btn-execute-delete').onclick = async () => {
+                window.appState.documents
+                    .filter(d => d.clientId === clientId)
+                    .forEach(d => enqueueSyncOperation({ type: 'delete', col: 'documents', docId: d.id }));
+
+                window.appState.payments
+                    .filter(p => p.clientId === clientId)
+                    .forEach(p => enqueueSyncOperation({ type: 'delete', col: 'payments', docId: p.id }));
+
+                window.appState.documents = window.appState.documents.filter(d => d.clientId !== clientId);
+                window.appState.payments = window.appState.payments.filter(p => p.clientId !== clientId);
+                window.appState.clients = window.appState.clients.filter(c => c.id !== clientId);
+
+                enqueueSyncOperation({ type: 'delete', col: 'clients', docId: clientId });
+
+                await persistStateLocally();
+                syncOutboxNow(false);
+                closeModal('modal-confirm-delete');
+                renderAllViews();
+                showToast(`Cliente [${client.code}] ${client.name} eliminado.`, 'info');
+            };
+
+            openModal('modal-confirm-delete');
+        };
+
+        // =========================================================================
+        // 11C. RENDERIZADO GENERAL, DASHBOARD, CLIENTES Y PAGOS
+        // =========================================================================
+        window.populateAllClientDropdowns = function() {
+            const sortedClients = [...window.appState.clients].sort((a, b) =>
+                String(a.code).localeCompare(String(b.code), undefined, { numeric: true })
+            );
+            const optionsHtml = sortedClients.map(c => {
+                const bal = getClientMetrics(c.id).totalBalance;
+                return `<option value="${c.id}">[${c.code}] ${c.name} (${formatUSD(bal)})</option>`;
+            }).join('');
+
+            const docClientSel = document.getElementById('doc-form-client');
+            if (docClientSel) {
+                const prev = docClientSel.value;
+                docClientSel.innerHTML = `<option value="">Seleccione un cliente...</option>` + optionsHtml;
+                if (prev) docClientSel.value = prev;
+            }
+
+            const payClientSel = document.getElementById('pay-client-id');
+            if (payClientSel) {
+                const prev = payClientSel.value;
+                payClientSel.innerHTML = `<option value="">Seleccione un cliente...</option>` + optionsHtml;
+                if (prev) payClientSel.value = prev;
+            }
+
+            const waClientSel = document.getElementById('wa-client-select');
+            if (waClientSel) {
+                const prev = waClientSel.value;
+                const debtors = sortedClients.filter(c => getClientMetrics(c.id).totalBalance > 0.009);
+                const listToShow = debtors.length > 0 ? debtors : sortedClients;
+                waClientSel.innerHTML = listToShow.map(c => {
+                    const bal = getClientMetrics(c.id).totalBalance;
+                    return `<option value="${c.id}">[${c.code}] ${c.name} — Saldo: ${formatUSD(bal)}</option>`;
+                }).join('');
+                if (prev && listToShow.some(c => c.id === prev)) waClientSel.value = prev;
+            }
+
+            const repClientSel = document.getElementById('report-client-select');
+            if (repClientSel) {
+                const prev = repClientSel.value;
+                repClientSel.innerHTML = optionsHtml;
+                if (prev) repClientSel.value = prev;
+            }
+        };
+
+        window.populateCompanyAccountsDropdowns = function() {
+            const destSel = document.getElementById('pay-dest-account');
+            if (destSel) {
+                const prev = destSel.value;
+                destSel.innerHTML = window.appState.accounts.map(acc =>
+                    `<option value="${acc.bank}">${acc.bank} (${acc.currency})</option>`
+                ).join('');
+                if (prev && window.appState.accounts.some(a => a.bank === prev)) destSel.value = prev;
+            }
+
+            const badgesContainer = document.getElementById('company-accounts-badges');
+            if (badgesContainer) {
+                badgesContainer.innerHTML = window.appState.accounts.map(acc => `
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/90">
+                        <div class="flex items-center justify-between font-bold text-slate-800">
+                            <span>${acc.bank}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded-full ${acc.currency === 'USD' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${acc.currency}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1 break-words">${acc.details}</p>
+                    </div>
+                `).join('');
+            }
+        };
+
+        window.renderDashboardView = function() {
+            const totalBalanceUsd = window.appState.documents.reduce((sum, d) => sum + (Number(d.balance) || 0), 0);
+            const totalCollectedUsd = window.appState.payments.reduce((sum, p) => sum + (Number(p.amountUsd) || 0), 0);
+            const overdueDocs = window.appState.documents.filter(isDocOverdue);
+            const overdueBalanceUsd = overdueDocs.reduce((sum, d) => sum + (Number(d.balance) || 0), 0);
+
+            const clientMetricsList = window.appState.clients.map(c => ({
+                ...c,
+                metrics: getClientMetrics(c.id)
+            }));
+            const activeClientsCount = clientMetricsList.filter(c => c.metrics.totalBalance > 0.009).length;
+
+            document.getElementById('kpi-total-usd').textContent = formatUSD(totalBalanceUsd);
+            document.getElementById('kpi-total-bs').textContent = `Equiv. ${formatBs(totalBalanceUsd)}`;
+            document.getElementById('kpi-collected-usd').textContent = formatUSD(totalCollectedUsd);
+            document.getElementById('kpi-payments-count').textContent = `${window.appState.payments.length} pago(s) registrado(s)`;
+            document.getElementById('kpi-overdue-usd').textContent = formatUSD(overdueBalanceUsd);
+            document.getElementById('kpi-overdue-count').textContent = `${overdueDocs.length} documento(s) vencido(s)`;
+            document.getElementById('kpi-active-clients').textContent = activeClientsCount;
+            document.getElementById('kpi-total-clients').textContent = `De ${window.appState.clients.length} cliente(s) registrado(s)`;
+
+            const topDebtors = clientMetricsList
+                .filter(c => c.metrics.totalBalance > 0.009)
+                .sort((a, b) => b.metrics.totalBalance - a.metrics.totalBalance)
+                .slice(0, 8);
+
+            const debtorsBody = document.getElementById('dashboard-top-debtors');
+            if (topDebtors.length === 0) {
+                debtorsBody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">No hay saldos pendientes registrados.</td></tr>`;
+            } else {
+                debtorsBody.innerHTML = topDebtors.map(c => `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3 px-4">
+                            <div class="font-bold text-slate-900 text-xs">[${c.code}] ${c.name}</div>
+                            <div class="text-[11px] text-slate-400">${formatBs(c.metrics.totalBalance)}</div>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${c.metrics.openDocsCount}</span>
+                        </td>
+                        <td class="py-3 px-4 text-right font-extrabold text-rose-600 text-xs">${formatUSD(c.metrics.totalBalance)}</td>
+                        <td class="py-3 px-4 text-right">
+                            <button onclick="openClientDetailModal('${c.id}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                Estado
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            }
+
+            const recentPayments = [...window.appState.payments]
+                .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+                .slice(0, 6);
+
+            const recentBox = document.getElementById('dashboard-recent-payments');
+            if (recentPayments.length === 0) {
+                recentBox.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Aún no hay pagos registrados.</div>`;
+            } else {
+                recentBox.innerHTML = recentPayments.map(p => {
+                    const c = window.appState.clients.find(item => item.id === p.clientId);
+                    return `
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-slate-900 truncate">${c ? c.name : 'Cliente'}</div>
+                                <div class="text-[11px] text-slate-500">Ref: <span class="font-mono">${p.reference}</span> • ${formatDateVE(p.date)}</div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-xs font-extrabold text-emerald-600">+${formatUSD(p.amountUsd)}</div>
+                                <div class="text-[10px] text-slate-400">${p.destAccount || ''}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        };
+
+        window.renderClientsView = function() {
+            const search = (document.getElementById('search-client-input')?.value || '').toLowerCase().trim();
+            const statusFilter = document.getElementById('filter-client-status')?.value || 'all';
+
+            const filtered = window.appState.clients
+                .map(c => ({ ...c, metrics: getClientMetrics(c.id) }))
+                .filter(c => {
+                    const matchesSearch = !search ||
+                        String(c.code).toLowerCase().includes(search) ||
+                        String(c.name).toLowerCase().includes(search) ||
+                        String(c.rif || '').toLowerCase().includes(search);
+                    if (!matchesSearch) return false;
+
+                    if (statusFilter === 'with_debt') return c.metrics.totalBalance > 0.009;
+                    if (statusFilter === 'overdue') return c.metrics.hasOverdue;
+                    if (statusFilter === 'solvente') return c.metrics.totalBalance <= 0.009;
+                    return true;
+                })
+                .sort((a, b) => String(a.code).localeCompare(String(b.code), undefined, { numeric: true }));
+
+            const grid = document.getElementById('clients-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center bg-white rounded-2xl border border-slate-200 text-slate-400 text-sm">No se encontraron clientes con ese criterio.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => {
+                const hasDebt = c.metrics.totalBalance > 0.009;
+                return `
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-col justify-between gap-4 hover:border-amber-400/70 transition">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-slate-100 text-slate-800">Cód. ${c.code}</span>
+                                ${c.metrics.hasOverdue
+                                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Vencido</span>`
+                                    : hasDebt
+                                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Con Saldo</span>`
+                                        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Solvente</span>`}
+                            </div>
+                            <h3 class="font-bold text-slate-900 text-sm mt-2.5 leading-snug">${c.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1">${c.rif || 'Sin RIF'} • ${c.zone || 'SABA ANA'}</p>
+                            ${c.phone ? `<p class="text-xs text-emerald-700 font-medium mt-1"><i class="fa-brands fa-whatsapp mr-1"></i>${c.phone}</p>` : ''}
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex items-end justify-between">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Saldo Pendiente (${c.metrics.openDocsCount} doc.)</span>
+                                <span class="text-lg font-extrabold ${hasDebt ? 'text-rose-600' : 'text-emerald-600'}">${formatUSD(c.metrics.totalBalance)}</span>
+                                <span class="text-[11px] text-slate-500 block">${formatBs(c.metrics.totalBalance)}</span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openClientDetailModal('${c.id}')" title="Ver Estado de Cuenta" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                                    Detalle
+                                </button>
+                                <button onclick="openEditClientModal('${c.id}')" title="Editar Cliente" class="p-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 transition">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                                <button onclick="confirmDeleteClient('${c.id}')" title="Eliminar Cliente" class="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        };
+
+        window.renderPaymentsHistory = function() {
+            const search = (document.getElementById('search-payment-input')?.value || '').toLowerCase().trim();
+            const filtered = [...window.appState.payments]
+                .filter(p => {
+                    if (!search) return true;
+                    const client = window.appState.clients.find(c => c.id === p.clientId);
+                    const cText = client ? `${client.code} ${client.name}`.toLowerCase() : '';
+                    return String(p.reference || '').toLowerCase().includes(search) || cText.includes(search);
+                })
+                .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+            const tbody = document.getElementById('payments-table-body');
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">No hay pagos registrados que coincidan con la búsqueda.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => {
+                const client = window.appState.clients.find(c => c.id === p.clientId);
+                const docItem = window.appState.documents.find(d => d.id === p.docId);
+                const origDisplay = p.currency === 'VES'
+                    ? `Bs. ${formatNumber(p.originalAmount)}`
+                    : formatUSD(p.originalAmount);
 
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3 px-4 font-mono font-bold text-slate-900">
-                            <span class="text-xs px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 mr-1">${d.type}</span>
-                            ${d.number}
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-bold text-slate-900">${formatDateVE(p.date)}</div>
+                            <div class="font-mono text-slate-500">Ref: ${p.reference}</div>
                         </td>
-                        <td class="py-3 px-4">
-                            <div class="font-semibold text-slate-900 text-xs">${client ? `[${client.code}] ${client.name}` : 'Cliente desconocido'}</div>
-                            <div class="text-[11px] text-slate-400">${d.notes || ''}</div>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-semibold text-slate-900">${client ? `[${client.code}] ${client.name}` : 'Cliente'}</div>
+                            <div class="text-slate-400">${docItem ? `${docItem.type} ${docItem.number}` : 'Abono a cuenta'}</div>
                         </td>
-                        <td class="py-3 px-4 text-xs text-slate-600">
-                            <div>Emisión: ${formatDateVE(d.issueDate)}</div>
-                            <div class="${overdue ? 'text-rose-600 font-semibold' : 'text-slate-400'}">Vence: ${formatDateVE(d.dueDate)}</div>
+                        <td class="py-3 px-4 text-xs">
+                            <div class="font-medium text-slate-700">${p.senderBank || '-'}</div>
+                            <div class="text-[11px] text-slate-400">${p.destAccount || '-'}</div>
                         </td>
-                        <td class="py-3 px-4 text-right text-slate-600">${formatUSD(d.originalAmount)}</td>
-                        <td class="py-3 px-4 text-right text-emerald-600 font-medium">${formatUSD(d.paidAmount)}</td>
-                        <td class="py-3 px-4 text-right font-extrabold ${isPaid ? 'text-emerald-600' : 'text-rose-600'}">${formatUSD(d.balance)}</td>
-                        <td class="py-3 px-4 text-center">${statusBadge}</td>
-                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <td class="py-3 px-4 text-right text-xs text-slate-600">${origDisplay}</td>
+                        <td class="py-3 px-4 text-right font-extrabold text-emerald-600 text-xs">+${formatUSD(p.amountUsd)}</td>
+                        <td class="py-3 px-4 text-center whitespace-nowrap">
                             <div class="inline-flex items-center gap-1">
-                                ${!isPaid ? `
-                                    <button onclick="quickPayDocument('${d.clientId}', '${d.id}')" title="Registrar Abono" class="px-2 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-500 transition">
-                                        Abonar
-                                    </button>
-                                ` : ''}
-                                <button onclick="openEditDocumentModal('${d.id}')" title="Editar Documento" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                <button onclick="openEditPaymentModal('${p.id}')" title="Editar Pago" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                                     <i class="fa-solid fa-pen text-xs"></i>
                                 </button>
-                                <button onclick="confirmDeleteDocument('${d.id}')" title="Eliminar Documento" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                                <button onclick="confirmDeletePayment('${p.id}')" title="Anular Pago" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
                                     <i class="fa-solid fa-trash-can text-xs"></i>
                                 </button>
                             </div>
@@ -2284,14 +2436,16 @@
             }).join('');
         };
 
-        window.quickPayDocument = function(clientId, docId) {
-            switchTab('pagos');
-            const selClient = document.getElementById('pay-client-id');
-            if (selClient) {
-                selClient.value = clientId;
-                populateClientOpenDocs();
-                const selDoc = document.getElementById('pay-doc-id');
-                if (selDoc) selDoc.value = docId;
+        window.renderAllViews = function() {
+            populateAllClientDropdowns();
+            populateCompanyAccountsDropdowns();
+            populateClientOpenDocs();
+            renderDashboardView();
+            renderClientsView();
+            renderDocumentsView();
+            renderPaymentsHistory();
+            if (!document.getElementById('view-cobranzas')?.classList.contains('hidden')) {
+                generateWhatsAppPreview();
             }
         };
 
@@ -3240,34 +3394,29 @@
                             ${pays.map(p => {
                                 const c = window.appState.clients.find(item => item.id === p.clientId);
                                 return `
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="py-3 px-4 text-xs">
-                            <div class="font-bold text-slate-900">${formatDateVE(p.date)}</div>
-                            <div class="font-mono text-slate-500">Ref: ${p.reference}</div>
-                        </td>
-                        <td class="py-3 px-4 text-xs">
-                            <div class="font-semibold text-slate-900">${client ? `[${client.code}] ${client.name}` : 'Cliente'}</div>
-                            <div class="text-slate-400">${docItem ? `${docItem.type} ${docItem.number}` : 'Abono a cuenta'}</div>
-                        </td>
-                        <td class="py-3 px-4 text-xs">
-                            <div class="font-medium text-slate-700">${p.senderBank || '-'}</div>
-                            <div class="text-[11px] text-slate-400">${p.destAccount || '-'}</div>
-                        </td>
-                        <td class="py-3 px-4 text-right text-xs text-slate-600">${origDisplay}</td>
-                        <td class="py-3 px-4 text-right font-extrabold text-emerald-600 text-xs">+${formatUSD(p.amountUsd)}</td>
-                        <td class="py-3 px-4 text-center whitespace-nowrap">
-                            <div class="inline-flex items-center gap-1">
-                                <button onclick="openEditPaymentModal('${p.id}')" title="Editar Pago" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
-                                    <i class="fa-solid fa-pen text-xs"></i>
-                                </button>
-                                <button onclick="confirmDeletePayment('${p.id}')" title="Anular Pago" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
-                                    <i class="fa-solid fa-trash-can text-xs"></i>
-                                </button>
-                            </div>
-                        </td>
-                    </tr>
+                                    <tr>
+                                        <td class="py-2 px-2">${formatDateVE(p.date)}</td>
+                                        <td class="py-2 px-2 font-semibold">${c ? `[${c.code}] ${c.name}` : 'Cliente'}</td>
+                                        <td class="py-2 px-2 font-mono">${p.reference || '-'}</td>
+                                        <td class="py-2 px-2">${p.senderBank || '-'} → ${p.destAccount || '-'}</td>
+                                        <td class="py-2 px-2 text-right font-bold text-emerald-700">${formatUSD(p.amountUsd)}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-slate-900 text-white font-bold">
+                                <td colspan="4" class="py-2.5 px-2 text-right uppercase">Total Pagos Recibidos (USD):</td>
+                                <td class="py-2.5 px-2 text-right text-emerald-400">${formatUSD(totalPays)}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
                 `;
-            }).join('');
+            }
+
+            document.getElementById('report-rendered-content').innerHTML = html;
+            printArea.innerHTML = `<div class="p-8">${html}</div>`;
+            wrapper.classList.remove('hidden');
         };
 
         window.generateClientStatementReport = function() {
